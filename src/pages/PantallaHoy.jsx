@@ -1,5 +1,5 @@
 import React from 'react'
-import ListaPartidos from './ListaPartidos.jsx'
+import ListaPartidos from '../components/ListaPartidos.jsx'
 import PARTIDOS from '../data/partidos.json'
 import EQUIPO from '../data/equipos.json'
 

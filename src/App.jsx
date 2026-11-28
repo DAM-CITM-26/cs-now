@@ -1,6 +1,6 @@
 import { useState } from "react";
 import ListaPartidos from "./components/ListaPartidos.jsx";
-import PantallaHoy from "./components/PantallaHoy.jsx";
+import PantallaHoy from "./pages/PantallaHoy.jsx";
 import Chip from "./components/Chip.jsx";
 
 import PARTIDOS from "./data/partidos.json";

@@ -1,0 +1,39 @@
+.espacio {
+  height: 64px;
+}
+
+.pestanas {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  height: 64px;
+  display: flex;
+  background: #04050c;
+  border-top: 1px solid #151e42;
+}
+
+.pestana {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 0.75rem;
+  color: #a7abb8;
+  cursor: pointer;
+}
+
+.icono {
+  font-size: 1.3rem;
+}
+
+.activa {
+  color: #8394d8;
+  font-weight: 600;
+  background: #151e42;
+}

@@ -29,7 +29,9 @@
 }
 
 .icono {
-  font-size: 1.3rem;
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
 }
 
 .activa {

@@ -1,5 +1,5 @@
 :root {
-  --padding: 5%;
+  --padding: 0%;
 }
 
 .logo {
@@ -11,12 +11,16 @@
 }
 
 .Header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
   justify-items: center;
   align-items: center;
   justify-content: space-between;
   padding: 75px var(--padding) 20px var(--padding);
   width: 90vw;
+  background-color: var(--color-fondo);
 }
 
 .finder {

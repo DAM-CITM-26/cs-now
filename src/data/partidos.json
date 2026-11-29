@@ -1,19 +1,5 @@
 [
-  {
-    "id": 1,
-    "torneo": "IEM Cologne",
-    "hora": "14:00",
-    "estado": "Terminado",
-    "equipoA": "Vitality",
-    "equipoB": "Faze",
-    "marcadorA": 13,
-    "marcadorB": 9,
-    "mapa": "Mirage",
-    "globalA": 2,
-    "globalB": 0,
-    "tipo": "BO3"
-  },
-  {
+    {
     "id": 2,
     "torneo": "IEM Cologne",
     "hora": "17:00",
@@ -28,6 +14,21 @@
     "tipo": "BO3"
   },
   {
+    "id": 1,
+    "torneo": "IEM Cologne",
+    "hora": "14:00",
+    "estado": "Terminado",
+    "equipoA": "Vitality",
+    "equipoB": "Faze",
+    "marcadorA": 13,
+    "marcadorB": 9,
+    "mapa": "Mirage",
+    "globalA": 2,
+    "globalB": 0,
+    "tipo": "BO3"
+  },
+
+  {
     "id": 3,
     "torneo": "IEM Cologne",
     "hora": "20:00",
@@ -39,6 +40,21 @@
     "mapa": "none",
     "globalA": 0,
     "globalB": 0,
+    "tipo": "BO3"
+  },
+
+    {
+    "id": 5,
+    "torneo": "BLAST Premier",
+    "hora": "18:30",
+    "estado": "En directo",
+    "equipoA": "Furia",
+    "equipoB": "G2",
+    "marcadorA": 6,
+    "marcadorB": 6,
+    "mapa": "Anubis",
+    "globalA": 1,
+    "globalB": 1,
     "tipo": "BO3"
   },
   {
@@ -55,20 +71,7 @@
     "globalB": 2,
     "tipo": "BO3"
   },
-  {
-    "id": 5,
-    "torneo": "BLAST Premier",
-    "hora": "18:30",
-    "estado": "En directo",
-    "equipoA": "Furia",
-    "equipoB": "G2",
-    "marcadorA": 6,
-    "marcadorB": 6,
-    "mapa": "Anubis",
-    "globalA": 1,
-    "globalB": 1,
-    "tipo": "BO3"
-  },
+
   {
     "id": 6,
     "torneo": "ESL Pro League",
@@ -97,21 +100,7 @@
     "globalB": 0,
     "tipo": "BO3"
   },
-  {
-    "id": 8,
-    "torneo": "PGL Major",
-    "hora": "12:00",
-    "estado": "Terminado",
-    "equipoA": "NiP",
-    "equipoB": "Spirit",
-    "marcadorA": 5,
-    "marcadorB": 13,
-    "mapa": "Nuke",
-    "globalA": 0,
-    "globalB": 1,
-    "tipo": "BO1"
-  },
-  {
+    {
     "id": 9,
     "torneo": "PGL Major",
     "hora": "13:30",
@@ -123,6 +112,20 @@
     "mapa": "Overpass",
     "globalA": 0,
     "globalB": 0,
+    "tipo": "BO1"
+  },
+  {
+    "id": 8,
+    "torneo": "PGL Major",
+    "hora": "12:00",
+    "estado": "Terminado",
+    "equipoA": "Parivision",
+    "equipoB": "Fut",
+    "marcadorA": 5,
+    "marcadorB": 13,
+    "mapa": "Nuke",
+    "globalA": 0,
+    "globalB": 1,
     "tipo": "BO1"
   }
 ]

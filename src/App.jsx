@@ -5,7 +5,7 @@ import PantallaHoy from "./pages/PantallaHoy.jsx";
 import PantallaRanking from "./pages/PantallaRanking.jsx";
 import PantallaFavoritos from "./pages/PantallaFavoritos.jsx";
 
-import styles from "./components/Screen1.module.css";
+import styles from "./App.module.css";
 
 function cargar(clave, inicial) {
   const guardado = localStorage.getItem("cs-now-" + clave);
@@ -31,9 +31,9 @@ function App() {
     <>
       <main className={styles.main}>
         <Cabecera />
-        {pantalla === "hoy" && <PantallaHoy />}
-        {pantalla === "ranking" && <PantallaRanking />}
-        {pantalla === "favoritos" && <PantallaFavoritos />}
+        {pantalla === "hoy" ? <PantallaHoy /> : ""}
+        {pantalla === "ranking" ? <PantallaRanking /> : ""}
+        {pantalla === "favoritos" ? <PantallaFavoritos /> : ""}
       </main>
       <Pestanas actual={pantalla} onCambio={setPantalla} />
     </>

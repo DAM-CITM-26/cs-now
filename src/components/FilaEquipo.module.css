@@ -1,17 +1,24 @@
 .Winning
 {
-    color: green;
+    color: var(--color-ganador);
+    font-weight: 700;
 }
-
 .Losing
 {
-    color: rgb(255, 0, 0);
+    color: var(--color-peligro);
+    font-weight: 700;
 }
 
 .Draw
 {
+    color: var(--color-extra);
+    font-weight: 700;
+}
 
-    color: rgb(82, 82, 82);
+.Global
+{
+    color: var(--color-extra);
+    font-weight: 400;
 }
 
 .equipo-info

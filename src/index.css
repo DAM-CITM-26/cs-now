@@ -10,6 +10,7 @@
   --color-directo: #900000;
   --color-ganador: #6fae56;
   --color-peligro: #b23a3a;
+  --color-extra: #bebebe;
 
   --fuente: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --fuente-titulos: var(--fuente);
@@ -78,17 +79,6 @@ body {
   margin: 0;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
 
 h1,
 h2 {
@@ -139,8 +129,3 @@ code {
   flex-direction: column;
 }
 
-.row {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-}

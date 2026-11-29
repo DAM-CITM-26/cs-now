@@ -1,0 +1,187 @@
+{
+  "match_type": "best_of",
+  "videogame": {
+    "id": 3,
+    "name": "Counter-Strike",
+    "slug": "cs-go"
+  },
+  "modified_at": "2026-11-29T19:22:53Z",
+  "serie_id": 11070,
+  "live": {
+    "supported": false,
+    "url": null,
+    "opens_at": null
+  },
+  "winner": null,
+  "game_advantage": null,
+  "winner_type": "Team",
+  "scheduled_at": "2026-11-29T18:15:00Z",
+  "league_id": 4243,
+  "results": [
+    {
+      "score": 0,
+      "team_id": 127497
+    },
+    {
+      "score": 1,
+      "team_id": 133991
+    }
+  ],
+  "streams_list": [
+    {
+      "main": true,
+      "language": "en",
+      "embed_url": "https://player.twitch.tv/?channel=analiticvitya",
+      "official": true,
+      "raw_url": "https://www.twitch.tv/analiticvitya"
+    }
+  ],
+  "STATUS PUEDE SER": "finished not_played not_started running",
+  "status": "running",
+  "begin_at": "2026-11-29T18:15:50Z",
+  "winner_id": null,
+  "rescheduled": true,
+  "original_scheduled_at": "2026-11-26T19:00:00Z",
+  "slug": "esuba-vs-zotix-2026-11-26",
+  "games": [
+    {
+      "complete": true,
+      "id": 241233,
+      "position": 1,
+      "status": "finished",
+      "length": 3222,
+      "finished": true,
+      "winner": {
+        "id": 133991,
+        "type": "Team"
+      },
+      "begin_at": "2026-11-29T18:15:50Z",
+      "detailed_stats": false,
+      "end_at": "2026-11-29T19:09:33Z",
+      "forfeit": false,
+      "match_id": 1834926,
+      "winner_type": "Team"
+    },
+    {
+      "complete": false,
+      "id": 241234,
+      "position": 2,
+      "status": "running",
+      "length": null,
+      "finished": false,
+      "winner": {
+        "id": null,
+        "type": "Team"
+      },
+      "begin_at": "2026-11-29T19:22:53Z",
+      "detailed_stats": false,
+      "end_at": null,
+      "forfeit": false,
+      "match_id": 1834926,
+      "winner_type": "Team"
+    },
+    {
+      "complete": false,
+      "id": 241235,
+      "position": 3,
+      "status": "not_started",
+      "length": null,
+      "finished": false,
+      "winner": {
+        "id": null,
+        "type": "Team"
+      },
+      "begin_at": null,
+      "detailed_stats": false,
+      "end_at": null,
+      "forfeit": false,
+      "match_id": 1834926,
+      "winner_type": "Team"
+    }
+  ],
+  "end_at": null,
+  "forfeit": false,
+  "id": 1834926,
+  "draw": false,
+  "name": "Upper bracket round 2 match 6: ESB vs ZOTIX",
+  "videogame_version": null,
+  "tournament_id": 22524,
+  "tournament": {
+    "id": 22524,
+    "name": "Playoffs",
+    "type": "online",
+    "country": null,
+    "slug": "cs-go-esea-advanced-europe-59-2026-playoffs",
+    "begin_at": "2026-11-24T15:00:00Z",
+    "detailed_stats": false,
+    "end_at": "2026-12-13T23:00:00Z",
+    "winner_id": null,
+    "winner_type": "Team",
+    "region": "EEU",
+    "modified_at": "2026-11-25T20:31:21Z",
+    "serie_id": 11070,
+    "league_id": 4243,
+    "prizepool": null,
+    "tier": "d",
+    "has_bracket": true,
+    "live_supported": false
+  },
+  "opponents": [
+    {
+      "type": "Team",
+      "opponent": {
+        "id": 127497,
+        "name": "eSuba",
+        "location": "CZ",
+        "slug": "esuba-cs-go",
+        "modified_at": "2026-11-23T19:23:42Z",
+        "acronym": "ESB",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/127497/e_suba_2021_lightmode.png",
+        "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/127497/630px_e_suba_2021_darkmode.png"
+      }
+    },
+    {
+      "type": "Team",
+      "opponent": {
+        "id": 133991,
+        "name": "ZOTIX",
+        "location": "UA",
+        "slug": "zotix",
+        "modified_at": "2026-11-23T19:23:48Z",
+        "acronym": "ZOTIX",
+        "image_url": "https://cdn-api.pandascore.co/images/team/image/133991/600px_zotix_lightmode.png",
+        "dark_mode_image_url": "https://cdn-api.pandascore.co/dark_images/team/dark_image/133991/600px_zotix_darkmode.png"
+      }
+    }
+  ],
+  "videogame_title": {
+    "id": 13,
+    "name": "Counter-Strike 2",
+    "slug": "cs-2",
+    "videogame_id": 3
+  },
+  "serie": {
+    "id": 11070,
+    "name": "Advanced Europe",
+    "year": 2026,
+    "slug": "cs-go-esea-advanced-europe-59-2026",
+    "begin_at": "2026-10-06T18:00:00Z",
+    "end_at": "2026-12-14T23:00:00Z",
+    "winner_id": null,
+    "winner_type": "Team",
+    "modified_at": "2026-10-06T14:31:10Z",
+    "league_id": 4243,
+    "season": "59",
+    "full_name": "Advanced Europe season 59 2026"
+  },
+  "detailed_stats": false,
+  "league": {
+    "id": 4243,
+    "name": "ESEA",
+    "url": "https://play.esea.net/",
+    "slug": "cs-go-esea",
+    "modified_at": "2020-11-12T15:51:24Z",
+    "image_url": null
+  },
+  "number_of_games": 3
+}

@@ -1,5 +1,4 @@
 import FilaEquipo from "./FilaEquipo";
-import { GetTeam } from "../utils/GetTeam.js";
 import { GetMatchStatus } from "../utils/GetMatchStatus.js";
 import styles from "./TarjetaPartido.module.css";
 import stylesFila from "./FilaEquipo.module.css";
@@ -10,52 +9,55 @@ import LiveChip from "./LiveChip.jsx";
 import Chip from "./Chip.jsx";
 import LogoEquipo from "./LogoEquipo.jsx";
 
-function TarjetaPartido({ partido, equipos }) {
-  const equipoA = GetTeam(partido.equipoA, equipos);
-  const equipoB = GetTeam(partido.equipoB, equipos);
-  const empezado = partido.estado !== "proximo";
+function TarjetaPartido({ match }) {
+  const equipoA = match.opponents[0].opponent;
+  const equipoB = match.opponents[1].opponent;
 
-  const ganador = GetMatchStatus(partido);
+  const ganador = GetMatchStatus(match);
 
   let statusA = stylesFila.Draw;
   let statusB = stylesFila.Draw;
 
-  if (ganador == partido.equipoA) {
+  if (ganador == equipoA.name) {
     statusA = stylesFila.Winning;
     statusB = stylesFila.Losing;
-  } else if (ganador == partido.equipoB) {
+  } else if (ganador == equipoB.name) {
     statusB = stylesFila.Winning;
     statusA = stylesFila.Losing;
   }
 
   const botonPulsado = (id, nuevoEstado) => {
-    console.log(`Alarma partido ${id}: ${nuevoEstado}`);
+    console.log(`Alarma match ${id}: ${nuevoEstado}`);
   };
+
+  const hora = new Date(match.begin_at).toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 
   return (
     <div>
       <a className={styles.card}>
         <div className={styles.row} style={{ justifyContent: "space-between" }}>
           <div className={styles.row} style={{ gap: "10%" }}>
-            {partido.estado === "En directo" || partido.estado === "Terminado" ? (
-              partido.estado === "Terminado" ? 
-                (<div className={styles.column}>
-                <span>End</span>
-                <span>{partido.tipo} </span></div>)
-             : 
-             (<div className={styles.column}>
-                <LiveChip />
-                <span>{partido.tipo} </span>
-              </div>)
+            {match.status === "running" || match.status === "finished" ? (
+              match.status === "finished" ? (
+                <div className={styles.column}>
+                  <span>End</span>
+                  <span>BO{match.number_of_games} </span>
+                </div>
+              ) : (
+                <div className={styles.column}>
+                  <LiveChip />
+                  <span>BO{match.number_of_games} </span>
+                </div>
+              )
             ) : (
               <div className={styles.column}>
-                <span>{partido.hora} </span>
-                <span>{partido.tipo} </span>
+                <span>{hora} </span>
+                <span>BO{match.number_of_games} </span>
               </div>
             )}
-
-
-
 
             <div className={styles.row} style={{ gap: "8%" }}>
               <div className={styles.column} style={{ gap: "10%" }}>
@@ -68,44 +70,50 @@ function TarjetaPartido({ partido, equipos }) {
               >
                 <FilaEquipo
                   equipo={equipoA}
-                  ganando={GetMatchStatus(partido) === partido.equipoA}
+                  ganando={GetMatchStatus(match) === equipoA.name}
                 />
                 <FilaEquipo
                   equipo={equipoB}
-                  ganando={GetMatchStatus(partido) === partido.equipoB}
+                  ganando={GetMatchStatus(match) === equipoB.name}
                 />
               </div>
             </div>
           </div>
 
-          {partido.estado === "En directo" || partido.estado === "Terminado"? (
-            <div className={styles.row} style={{ gap: "10px" }}>
-              <div className={styles.column}>
-                <Marcador rondas={partido.marcadorA} status={statusA} />
-                <Marcador rondas={partido.marcadorB} status={statusB} />
+          {match.status === "running" || match.status === "finished" ? (
+            match.status === "finished" ? (
+              <div className={styles.row} style={{ gap: "10px" }}>
+                <div className={styles.column}>
+                  <Marcador rondas={match.results[0].score} status={statusA} />
+                  <Marcador rondas={match.results[1].score} status={statusB} />
+                </div>
               </div>
+            ) : (
+              <div className={styles.row} style={{ gap: "10px" }}>
+                <div className={styles.column}>
+                  <Marcador rondas={match.results[0].score} status={statusA} />
+                  <Marcador rondas={match.results[1].score} status={statusB} />
+                </div>
 
-              <div className={styles.column}>
-                <MarcadorGlobal
-                  global={partido.globalA}
-                  matchState={partido.estado}
-                />
-                <MarcadorGlobal
-                  global={partido.globalB}
-                  matchState={partido.estado}
-                />
+                <div className={styles.column}>
+                  <MarcadorGlobal
+                    global={match.results[0].score}
+                    matchState={match.estado}
+                  />
+                  <MarcadorGlobal
+                    global={match.results[1].score}
+                    matchState={match.estado}
+                  />
+                </div>
               </div>
-
-                
-            </div>
-            
+            )
           ) : (
-            <BotonNotificar partidoId={partido.id} onToggle={botonPulsado} />
-            
+            <BotonNotificar matchId={match.id} onToggle={botonPulsado} />
           )}
         </div>
       </a>
     </div>
+    //console.log()
   );
 }
 

@@ -24,7 +24,7 @@
 }
 
 :root {
-  --text: #6b6375;
+  --text: #ffffff;
   --text-h: #08060d;
 
   --border: #e5e4e7;
@@ -57,7 +57,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --text: #9ca3af;
+    --text: #ffffff;
     --text-h: #f3f4f6;
     --bg: #16171d;
     --border: #2e303a;
@@ -78,7 +78,6 @@
 body {
   margin: 0;
 }
-
 
 h1,
 h2 {
@@ -128,4 +127,3 @@ code {
   display: flex;
   flex-direction: column;
 }
-

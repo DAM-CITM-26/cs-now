@@ -1,41 +1,68 @@
 import Chip from "../components/Chip.jsx";
-import LogoEquipo from "../components/LogoEquipo.jsx";
 import TarjetaPartido from "../components/TarjetaPartido.jsx";
-import { GetTournament } from "../utils/GetTournament.js";
-
-import PARTIDOS from "../data/partidos.json";
-import EQUIPOS from "../data/equipos.json";
-import TORNEOS from "../data/torneos.json";
-
 import styles from "../pages/PantallaHoy.module.css";
+import { useFetch } from "../hooks/useFetch.js";
 
+//Próximos: https://api.pandascore.co/csgo/matches/upcoming
+//Running: https://api.pandascore.co/csgo/matches/running
+//Past: https://api.pandascore.co/csgo/matches/past
+//Todos: https://api.pandascore.co/csgo/matches
 function PantallaHoy() {
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const DateTomorrow = tomorrow.toISOString().split("T")[0];
+
+  const hoy = new Date().toISOString().split("T")[0];
+
+  const { data, loading, error } = useFetch(
+    `https://api.pandascore.co/csgo/matches?range[begin_at]=${hoy}T00:00:00Z,${hoy}T23:59:59Z&sort=begin_at`,
+    "K7ji2rSbsc3ua4H9lkO2HLCM0J2NMsTsGze_zlIVDjtRKEXkbjg",
+  );
+
+  if (loading) return <p>Cargando partidos...</p>;
+  if (error) return <p>Error: {error}</p>;
+  if (!data) return null;
+
   const separated = {};
-  for (const match of PARTIDOS) {
-    if (!separated[match.torneo]) {
-      separated[match.torneo] = [match];
+  for (const match of data) {
+    if (!separated[match.league.name]) {
+      separated[match.league.name] = [match];
     } else {
-      separated[match.torneo].push(match);
+      separated[match.league.name].push(match);
     }
   }
+
   //console.log(separated);
 
+  Object.entries(separated).map(([league, matches]) =>
+    matches.forEach((match) => {
+      /*console.log(
+        match.opponents[0].opponent.name,
+        "vs",
+        match.opponents[1].opponent.name,
+      );*/
+      console.log(match);
+    }),
+  );
   return (
     <section className={styles.partidosList} style={{ marginTop: "10px" }}>
-      {Object.entries(separated).map(([torneo, partidosDelTorneo]) => (
-        <div key={torneo} style={{ padding: "0 0 3vh 0" }}>
-          <div className={styles.row} style={{ justifyContent: "center" }}>
-            <LogoEquipo equipo={GetTournament(torneo, TORNEOS)} />
-            <Chip info={torneo} />
-          </div>
-
-          {partidosDelTorneo.map((partido) => (
-            <TarjetaPartido
-              key={partido.id}
-              partido={partido}
-              equipos={EQUIPOS}
+      {Object.entries(separated).map(([league, matches]) => (
+        <div key={league} style={{ padding: "0 0 3vh 0" }}>
+          <div className={styles.column} style={{ justifyContent: "center" }}>
+            <Chip info={league} />
+            <img
+              src={matches[0].league.image_url}
+              alt={matches[0].league.name}
+              className={styles.logo}
             />
-          ))}
+          </div>
+          {matches.map((match) =>
+            match.opponents?.length === 2 ? (
+              <TarjetaPartido key={match.id} match={match} />
+            ) : (
+              ""
+            ),
+          )}
         </div>
       ))}
     </section>
@@ -43,3 +70,4 @@ function PantallaHoy() {
 }
 
 export default PantallaHoy;
+/*          */

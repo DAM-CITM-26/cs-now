@@ -1,0 +1,152 @@
+[
+  {
+    "begin_at": "2026-04-23T18:30:00Z",
+    "detailed_stats": false,
+    "draw": false,
+    "end_at": null,
+    "forfeit": false,
+    "game_advantage": null,
+    "games": [
+      {
+        "begin_at": null,
+        "complete": false,
+        "detailed_stats": false,
+        "end_at": null,
+        "finished": false,
+        "forfeit": false,
+        "id": 214735,
+        "length": null,
+        "match_id": 1457366,
+        "position": 1,
+        "status": "not_started",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "winner_type": "Team"
+      },
+      {
+        "begin_at": null,
+        "complete": false,
+        "detailed_stats": false,
+        "end_at": null,
+        "finished": false,
+        "forfeit": false,
+        "id": 214736,
+        "length": null,
+        "match_id": 1457366,
+        "position": 2,
+        "status": "not_started",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "winner_type": "Team"
+      },
+      {
+        "begin_at": null,
+        "complete": false,
+        "detailed_stats": false,
+        "end_at": null,
+        "finished": false,
+        "forfeit": false,
+        "id": 214737,
+        "length": null,
+        "match_id": 1457366,
+        "position": 3,
+        "status": "not_started",
+        "winner": {
+          "id": null,
+          "type": "Team"
+        },
+        "winner_type": "Team"
+      }
+    ],
+    "id": 1457366,
+    "league": {
+      "id": 5296,
+      "image_url": "https://cdn-api.pandascore.co/images/league/image/5296/800px-exort-gg_lightmode-png",
+      "modified_at": "2024-09-24T10:37:11Z",
+      "name": "Exort Series",
+      "slug": "cs-go-exort-series",
+      "url": null
+    },
+    "league_id": 5296,
+    "live": {
+      "opens_at": null,
+      "supported": false,
+      "url": null
+    },
+    "match_type": "best_of",
+    "modified_at": "2026-04-21T13:50:07Z",
+    "name": "Round 5: TBD vs TBD",
+    "number_of_games": 3,
+    "opponents": [],
+    "original_scheduled_at": "2026-04-23T18:30:00Z",
+    "rescheduled": false,
+    "results": [],
+    "scheduled_at": "2026-04-23T18:30:00Z",
+    "serie": {
+      "begin_at": "2026-04-06T09:30:00Z",
+      "end_at": "2026-04-25T22:00:00Z",
+      "full_name": "Season 25 2026",
+      "id": 10486,
+      "league_id": 5296,
+      "modified_at": "2026-04-06T08:02:22Z",
+      "name": "",
+      "season": "25",
+      "slug": "cs-go-exort-series-25-2026",
+      "winner_id": null,
+      "winner_type": "Team",
+      "year": 2026
+    },
+    "serie_id": 10486,
+    "slug": "2026-04-23-d7e4c9b2-fc30-4aa9-b725-9837877e4e8d",
+    "status": "not_started",
+    "streams_list": [
+      {
+        "embed_url": "https://player.kick.com/exort_en2",
+        "language": "en",
+        "main": true,
+        "official": true,
+        "raw_url": "https://kick.com/exort_en2"
+      }
+    ],
+    "tournament": {
+      "begin_at": "2026-04-15T08:00:00Z",
+      "country": null,
+      "detailed_stats": false,
+      "end_at": "2026-04-23T21:00:00Z",
+      "has_bracket": false,
+      "id": 20782,
+      "league_id": 5296,
+      "live_supported": false,
+      "modified_at": "2026-04-18T09:19:27Z",
+      "name": "Main Stage",
+      "prizepool": null,
+      "region": "WEU",
+      "serie_id": 10486,
+      "slug": "cs-go-exort-series-25-2026-main-stage",
+      "tier": "d",
+      "type": "online",
+      "winner_id": null,
+      "winner_type": "Team"
+    },
+    "tournament_id": 20782,
+    "videogame": {
+      "id": 3,
+      "name": "Counter-Strike",
+      "slug": "cs-go"
+    },
+    "videogame_title": {
+      "id": 13,
+      "name": "Counter-Strike 2",
+      "slug": "cs-2",
+      "videogame_id": 3
+    },
+    "videogame_version": null,
+    "winner": null,
+    "winner_id": null,
+    "winner_type": "Team"
+  }
+]

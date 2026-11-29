@@ -1,26 +1,28 @@
-import { useState } from 'react'
-import styles from './BotonNotificar.module.css'
+import { useState } from "react";
+import styles from "./BotonNotificar.module.css";
 
-
-function BotonNotificar({ partidoId, onToggle}) {
+function BotonNotificar({ matchId, onToggle }) {
   const [activo, SetEstado] = useState(false);
-  const handleClick = (e) =>
-    {
-      e.preventDefault()
-      e.stopPropagation() //según gemini, evita que el click se vaya hasta el padre
-      const nuevoEstado = !activo
-      SetEstado(nuevoEstado)
+  const handleClick = (e) => {
+    e.preventDefault();
+    e.stopPropagation(); //según gemini, evita que el click se vaya hasta el padre
+    const nuevoEstado = !activo;
+    SetEstado(nuevoEstado);
 
-      console.log("activado");
-      
-      if(onToggle)
-      {
-        onToggle(partidoId, nuevoEstado)
-      }
+    console.log("activado");
+
+    if (onToggle) {
+      onToggle(matchId, nuevoEstado);
     }
-  
+  };
+
   return (
-  <button type='button' onClick={handleClick} className={`${styles.idle} ${activo ? styles.active : ''}`}></button>)
+    <button
+      type="button"
+      onClick={handleClick}
+      className={`${styles.idle} ${activo ? styles.active : ""}`}
+    ></button>
+  );
 }
 
 export default BotonNotificar;

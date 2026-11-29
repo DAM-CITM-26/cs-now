@@ -1,11 +1,14 @@
 import styles from "./FilaEquipo.module.css";
 
-function FilaEquipo({ equipo, ganando}) {
+function FilaEquipo({ equipo, ganando }) {
   return (
     <div className={styles["equipo-info"]}>
-
-        <span className={ganando? styles.Ganando : ""} style={{whiteSpace: "nowrap"}}>{equipo.nombre}</span>
-
+      <span
+        className={ganando ? styles.Gana : styles.Pierde}
+        style={{ whiteSpace: "nowrap" }}
+      >
+        {equipo.name}
+      </span>
     </div>
   );
 }

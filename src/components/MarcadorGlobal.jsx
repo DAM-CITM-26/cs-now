@@ -5,7 +5,7 @@ export function Marcador({ global, matchState }) {
   }
   return (
     <div>
-      <span className={styles.Draw}>({global})</span>
+      <span className={styles.global}>({global})</span>
     </div>
   );
 }

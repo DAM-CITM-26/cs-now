@@ -7,7 +7,7 @@ import PARTIDOS from "../data/partidos.json";
 import EQUIPOS from "../data/equipos.json";
 import TORNEOS from "../data/torneos.json";
 
-import styles from "../components/Screen1.module.css";
+import styles from "../pages/PantallaHoy.module.css";
 
 function PantallaHoy() {
   const separated = {};
@@ -18,9 +18,10 @@ function PantallaHoy() {
       separated[match.torneo].push(match);
     }
   }
+  //console.log(separated);
 
   return (
-    <section className={styles.partidosList}>
+    <section className={styles.partidosList} style={{ marginTop: "10px" }}>
       {Object.entries(separated).map(([torneo, partidosDelTorneo]) => (
         <div key={torneo} style={{ padding: "0 0 3vh 0" }}>
           <div className={styles.row} style={{ justifyContent: "center" }}>

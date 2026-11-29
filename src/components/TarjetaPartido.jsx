@@ -7,6 +7,7 @@ import Marcador from "./Marcador.jsx";
 import MarcadorGlobal from "./MarcadorGlobal.jsx";
 import BotonNotificar from "./BotonNotificar.jsx";
 import LiveChip from "./LiveChip.jsx";
+import Chip from "./Chip.jsx";
 import LogoEquipo from "./LogoEquipo.jsx";
 
 function TarjetaPartido({ partido, equipos }) {
@@ -36,17 +37,26 @@ function TarjetaPartido({ partido, equipos }) {
       <a className={styles.card}>
         <div className={styles.row} style={{ justifyContent: "space-between" }}>
           <div className={styles.row} style={{ gap: "10%" }}>
-            {partido.estado === "En directo" ? (
-              <div className={styles.column}>
+            {partido.estado === "En directo" || partido.estado === "Terminado" ? (
+              partido.estado === "Terminado" ? 
+                (<div className={styles.column}>
+                <span>End</span>
+                <span>{partido.tipo} </span></div>)
+             : 
+             (<div className={styles.column}>
                 <LiveChip />
                 <span>{partido.tipo} </span>
-              </div>
+              </div>)
             ) : (
               <div className={styles.column}>
                 <span>{partido.hora} </span>
                 <span>{partido.tipo} </span>
               </div>
             )}
+
+
+
+
             <div className={styles.row} style={{ gap: "8%" }}>
               <div className={styles.column} style={{ gap: "10%" }}>
                 <LogoEquipo equipo={equipoA} />
@@ -68,7 +78,7 @@ function TarjetaPartido({ partido, equipos }) {
             </div>
           </div>
 
-          {partido.estado === "En directo" || partido.estado === "Terminado" ? (
+          {partido.estado === "En directo" || partido.estado === "Terminado"? (
             <div className={styles.row} style={{ gap: "10px" }}>
               <div className={styles.column}>
                 <Marcador rondas={partido.marcadorA} status={statusA} />
@@ -85,9 +95,13 @@ function TarjetaPartido({ partido, equipos }) {
                   matchState={partido.estado}
                 />
               </div>
+
+                
             </div>
+            
           ) : (
             <BotonNotificar partidoId={partido.id} onToggle={botonPulsado} />
+            
           )}
         </div>
       </a>

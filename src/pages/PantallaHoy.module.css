@@ -1,2 +1,19 @@
-.seccion { margin-bottom: var(--espacio-5); }
-.nota { font-size: 0.85rem; color: var(--color-texto-suave); }
+
+.row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.partidosList {
+  width: 80vw;
+  align-items: center;
+  justify-content: center;
+  gap: 10vh;
+}
+
+.main {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+}

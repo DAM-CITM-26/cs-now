@@ -8,6 +8,7 @@ const PESTANAS = [
 
 // Barra de abajo. Recibe la pestaña activa y avisa con onCambio(id) al pulsar una
 function Pestanas({ actual, onCambio }) {
+  
   return (
     <>
       <div className={styles.espacio} />

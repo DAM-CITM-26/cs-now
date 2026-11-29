@@ -9,7 +9,7 @@ import LiveChip from "./LiveChip.jsx";
 import Chip from "./Chip.jsx";
 import LogoEquipo from "./LogoEquipo.jsx";
 
-function TarjetaPartido({ match }) {
+function TarjetaPartido({ match, onAbrir }) {
   const equipoA = match.opponents[0].opponent;
   const equipoB = match.opponents[1].opponent;
 
@@ -37,7 +37,12 @@ function TarjetaPartido({ match }) {
 
   return (
     <div>
-      <a className={styles.card}>
+      {/* CAMBIO 1: al pulsar la tarjeta se avisa de qué partido es */}
+      <a
+        className={styles.card}
+        style={{ cursor: "pointer" }}
+        onClick={() => onAbrir && onAbrir(match)}
+      >
         <div className={styles.row} style={{ justifyContent: "space-between" }}>
           <div className={styles.row} style={{ gap: "10%" }}>
             {match.status === "running" || match.status === "finished" ? (
@@ -108,12 +113,17 @@ function TarjetaPartido({ match }) {
               </div>
             )
           ) : (
-            <BotonNotificar matchId={match.id} onToggle={botonPulsado} />
+            /* CAMBIO 2: pulsar la campana no abre la ficha */
+            <span
+              style={{ display: "contents" }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <BotonNotificar matchId={match.id} onToggle={botonPulsado} />
+            </span>
           )}
         </div>
       </a>
     </div>
-    //console.log()
   );
 }
 

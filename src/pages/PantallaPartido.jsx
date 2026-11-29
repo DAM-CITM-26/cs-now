@@ -1,0 +1,77 @@
+
+
+import Chip from "../components/Chip.jsx";
+import LiveChip from "../components/LiveChip.jsx";
+import LogoEquipo from "../components/LogoEquipo.jsx";
+import Marcador from "../components/Marcador.jsx";
+import stylesFila from "../components/FilaEquipo.module.css";
+import { GetMatchStatus } from "../utils/GetMatchStatus.js";
+import styles from "./PantallaPartido.module.css";
+
+function formatearFecha(fecha) {
+  if (!fecha) return "Sin fecha";
+  return new Date(fecha).toLocaleString("es-ES", {
+    dateStyle: "medium",
+    timeStyle: "short",
+  });
+}
+// Ficha de un partido muestra los datos de la tarjeta, sin maquetar.
+// viene de la API!!!!!!!!!!!!!!!!!11. onVolver: vuelve a la lista.
+function PantallaPartido({ match, onVolver }) {
+  const equipoA = match.opponents[0].opponent;
+  const equipoB = match.opponents[1].opponent;
+
+  const enDirecto = match.status === "running";
+  const empezado = enDirecto || match.status === "finished";
+  const ganador = GetMatchStatus(match);
+
+  // colores de marcador en la tarjeta
+  let statusA = stylesFila.Draw;
+  let statusB = stylesFila.Draw;
+  if (ganador == equipoA.name) {
+    statusA = stylesFila.Winning;
+    statusB = stylesFila.Losing;
+  } else if (ganador == equipoB.name) {
+    statusB = stylesFila.Winning;
+    statusA = stylesFila.Losing;
+  }
+
+  const fila = (equipo, puntos, status) => (
+    <div className={styles.fila}>
+      <div className={styles.equipo}>
+        <LogoEquipo equipo={equipo} />
+        <span>{equipo.name}</span>
+      </div>
+      {empezado && <Marcador rondas={puntos} status={status} />}
+    </div>
+  );
+
+  return (
+    <section className={styles.pagina}>
+      <button type="button" className={styles.volver} onClick={onVolver}>
+        ← Volver
+      </button>
+
+      <div className={styles.centro}>
+        <Chip info={match.league?.name} />
+      </div>
+
+      <div className={styles.card}>
+        <div className={styles.estado}>
+          {enDirecto ? <LiveChip /> : <span>{match.status === "finished" ? "End" : "Próximo"}</span>}
+          <span>BO{match.number_of_games}</span>
+        </div>
+        {fila(equipoA, match.results[0].score, statusA)}
+        {fila(equipoB, match.results[1].score, statusB)}
+      </div>
+
+      <div className={styles.card}>
+        <p>Torneo: {match.tournament?.name}</p>
+        <p>Ronda: {match.name}</p>
+        <p>Fecha: {formatearFecha(match.begin_at ?? match.scheduled_at)}</p>
+      </div>
+    </section>
+  );
+}
+
+export default PantallaPartido;

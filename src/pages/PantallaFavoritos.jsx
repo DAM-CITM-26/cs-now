@@ -8,6 +8,7 @@ function PantallaFavoritos() {
   const hoy = new Date().toISOString().split("T")[0];
   const { data, loading, error } = useFetch(
     `https://api.pandascore.co/csgo/matches?range[begin_at]=${hoy}T00:00:00Z,${hoy}T23:59:59Z&sort=begin_at`,
+    "K7ji2rSbsc3ua4H9lkO2HLCM0J2NMsTsGze_zlIVDjtRKEXkbjg",
   );
 
   if (loading) return <p>Cargando partidos...</p>;

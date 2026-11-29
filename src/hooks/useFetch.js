@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-export function useFetch(url) {
+export function useFetch(url, token) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -10,11 +10,11 @@ export function useFetch(url) {
 
     const controller = new AbortController();
     setLoading(true);
-    console.log(import.meta.env.VITE_PANDASCORE_TOKEN);
+
     fetch(url, {
       signal: controller.signal,
       headers: {
-        Authorization: `Bearer ${import.meta.env.VITE_PANDASCORE_TOKEN}`,
+        Authorization: `Bearer ${token}`,
         Accept: "application/json",
       },
     })

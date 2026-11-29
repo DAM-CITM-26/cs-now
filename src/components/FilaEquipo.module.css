@@ -1,36 +1,34 @@
-.Winning
-{
-    color: var(--color-ganador);
-    font-weight: 700;
+.Winning {
+  color: var(--color-ganador);
+  font-weight: 700;
 }
-.Losing
-{
-    color: var(--color-peligro);
-    font-weight: 700;
+.Losing {
+  color: var(--color-peligro);
+  font-weight: 700;
 }
 
-.Draw
-{
-    color: var(--color-extra);
-    font-weight: 700;
+.Draw {
+  color: var(--color-extra);
+  font-weight: 700;
 }
 
-.Global
-{
-    color: var(--color-extra);
-    font-weight: 400;
+.Global {
+  color: var(--color-extra);
+  font-weight: 400;
 }
 
-.equipo-info
-{
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    gap: 50px;
+.equipo-info {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
 }
 
-.Ganando
-{
-    font-weight: 700;
+.Gana {
+  font-weight: 700;
+}
+
+.Pierde {
+  color: #9ca3af;
 }

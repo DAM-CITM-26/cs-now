@@ -1,7 +1,7 @@
 import Chip from "../components/Chip.jsx";
 import TarjetaPartido from "../components/TarjetaPartido.jsx";
 import styles from "../pages/PantallaHoy.module.css";
-import { useFetch } from "../hooks/useFetch.js";
+import { useFetchToken } from "../hooks/useFetchToken.js";
 
 //Próximos: https://api.pandascore.co/csgo/matches/upcoming
 //Running: https://api.pandascore.co/csgo/matches/running
@@ -9,13 +9,13 @@ import { useFetch } from "../hooks/useFetch.js";
 //Todos: https://api.pandascore.co/csgo/matches
 function PantallaHoy({ onAbrir }) {
   const tomorrow = new Date();
-  tomorrow.setDate(tomorrow.getDate() + 1);
+  tomorrow.setDate(tomorrow.getDate() - 1);
   const DateTomorrow = tomorrow.toISOString().split("T")[0];
 
   const hoy = new Date().toISOString().split("T")[0];
 
-  const { data, loading, error } = useFetch(
-    `https://api.pandascore.co/csgo/matches?range[begin_at]=${hoy}T00:00:00Z,${hoy}T23:59:59Z&sort=begin_at`,
+  const { data, loading, error } = useFetchToken(
+    `https://api.pandascore.co/csgo/matches?range[begin_at]=${DateTomorrow}T00:00:00Z,${hoy}T23:59:59Z&sort=begin_at`,
     "K7ji2rSbsc3ua4H9lkO2HLCM0J2NMsTsGze_zlIVDjtRKEXkbjg",
   );
 
@@ -58,7 +58,7 @@ function PantallaHoy({ onAbrir }) {
           </div>
           {matches.map((match) =>
             match.opponents?.length === 2 ? (
-               <TarjetaPartido key={match.id} match={match} onAbrir={onAbrir} />
+              <TarjetaPartido key={match.id} match={match} onAbrir={onAbrir} />
             ) : (
               ""
             ),

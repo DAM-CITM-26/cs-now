@@ -1,4 +1,4 @@
-import { useFetch } from "../hooks/useFetch.js";
+import { useFetchToken } from "../hooks/useFetchToken.js";
 //Próximos: https://api.pandascore.co/csgo/matches/upcoming
 //Running: https://api.pandascore.co/csgo/matches/running
 //Past: https://api.pandascore.co/csgo/matches/past
@@ -6,7 +6,7 @@ import { useFetch } from "../hooks/useFetch.js";
 
 function PantallaFavoritos() {
   const hoy = new Date().toISOString().split("T")[0];
-  const { data, loading, error } = useFetch(
+  const { data, loading, error } = useFetchToken(
     `https://api.pandascore.co/csgo/matches?range[begin_at]=${hoy}T00:00:00Z,${hoy}T23:59:59Z&sort=begin_at`,
     "K7ji2rSbsc3ua4H9lkO2HLCM0J2NMsTsGze_zlIVDjtRKEXkbjg",
   );

@@ -5,7 +5,9 @@
 }
 
 .icono {
-  font-size: 2.5rem;
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
 }
 
 .titulo {

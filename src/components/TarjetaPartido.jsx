@@ -38,7 +38,7 @@ function TarjetaPartido({ match, onAbrir }) {
   return (
     <div>
       {/* CAMBIO 1: al pulsar la tarjeta se avisa de qué partido es */}
-      <a
+      <article
         className={styles.card}
         style={{ cursor: "pointer" }}
         onClick={() => onAbrir && onAbrir(match)}
@@ -122,7 +122,7 @@ function TarjetaPartido({ match, onAbrir }) {
             </span>
           )}
         </div>
-      </a>
+      </article>
     </div>
   );
 }

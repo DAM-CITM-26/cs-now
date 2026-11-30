@@ -1,0 +1,56 @@
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 8px 16px 24px;
+}
+
+.volver {
+  align-self: flex-start;
+  background: transparent;
+  color: #8394d8;
+  border: 1px solid #151e42;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.centro {
+  display: flex;
+  justify-content: center;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #151e42;
+  border-radius: 12px;
+}
+
+.card p {
+  margin: 0;
+  color: #a7abb8;
+}
+
+.estado {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #a7abb8;
+}
+
+.fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.equipo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.1rem;
+}

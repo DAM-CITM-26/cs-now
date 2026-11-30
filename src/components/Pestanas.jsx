@@ -1,11 +1,11 @@
 import styles from "./Pestanas.module.css";
 
-import homeNormal from "../iconos/Navegacion/Home.png";
-import homeActivo from "../iconos/Navegacion/Home1.png";
-import trofeoNormal from "../iconos/Navegacion/Trofeo.png";
-import trofeoActivo from "../iconos/Navegacion/Trofeo1.png";
-import estrellaNormal from "../iconos/Navegacion/Ranking.png";
-import estrellaActivo from "../iconos/Navegacion/Ranking1.png";
+import homeNormal from "../iconos/Navegacion/Home1.png";
+import homeActivo from "../iconos/Navegacion/Home.png";
+import trofeoNormal from "../iconos/Navegacion/Trofeo1.png";
+import trofeoActivo from "../iconos/Navegacion/Trofeo.png";
+import estrellaNormal from "../iconos/Navegacion/Ranking1.png";
+import estrellaActivo from "../iconos/Navegacion/Ranking.png";
 
 const PESTANAS = [
   { id: "hoy", normal: homeNormal, activo: homeActivo, texto: "Hoy" },

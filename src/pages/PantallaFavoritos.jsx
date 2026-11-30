@@ -51,13 +51,17 @@ function PantallaFavoritos() {
             <h2>{league}</h2>
           </div>
 
-          {matches.map((match) => (
-            <img
-              src={match.opponents[0].opponent.image_url}
-              style={{ width: "20px" }}
-              alt=""
-            />
-          ))}
+          {matches.map((match) =>
+            match.opponents?.length === 2 ? (
+              <img
+                src={match.opponents[0].opponent.image_url}
+                style={{ width: "20px" }}
+                alt=""
+              />
+            ) : (
+              ""
+            ),
+          )}
         </>
       ))}
     </div>

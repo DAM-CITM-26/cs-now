@@ -1,22 +1,22 @@
+import { Link } from "react-router";
 import styles from "./PantallaNoEncontrada.module.css";
 
 // Pantalla para una dirección o un elemento que no existe.
-
-function PantallaNoEncontrada({ onVolver }) {
+function PantallaNoEncontrada() {
   return (
     <section className={styles.contenedor}>
       <p className={styles.icono} aria-hidden="true">🧭</p>
-      <h2 className={styles.titulo}>Pagina no encontrada</h2>
-      <p className={styles.texto}>La direccion que buscas no existe.</p>
-      {onVolver && (
-        <button type="button" className={styles.boton} onClick={onVolver}>
-          Volver al inicio
-        </button>
-      )}
+      <h2 className={styles.titulo}>Página no encontrada</h2>
+      <p className={styles.texto}>La dirección que buscas no existe.</p>
+      <Link
+        to="/"
+        className={styles.boton}
+        style={{ display: "inline-block", textDecoration: "none" }}
+      >
+        Volver al inicio
+      </Link>
     </section>
   );
 }
-
-// onVolver pulsar para "Volver al inicio".
 
 export default PantallaNoEncontrada;

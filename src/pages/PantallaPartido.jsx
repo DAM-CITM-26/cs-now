@@ -1,11 +1,12 @@
-
-
+import { useLocation, useNavigate, useParams } from "react-router";
 import Chip from "../components/Chip.jsx";
 import LiveChip from "../components/LiveChip.jsx";
 import LogoEquipo from "../components/LogoEquipo.jsx";
 import Marcador from "../components/Marcador.jsx";
 import stylesFila from "../components/FilaEquipo.module.css";
 import { GetMatchStatus } from "../utils/GetMatchStatus.js";
+import { useFetch } from "../hooks/useFetch.js";
+import PantallaNoEncontrada from "./PantallaNoEncontrada.jsx";
 import styles from "./PantallaPartido.module.css";
 
 function formatearFecha(fecha) {
@@ -15,9 +16,24 @@ function formatearFecha(fecha) {
     timeStyle: "short",
   });
 }
-// Ficha de un partido muestra los datos de la tarjeta, sin maquetar.
-// viene de la API!!!!!!!!!!!!!!!!!11. onVolver: vuelve a la lista.
-function PantallaPartido({ match, onVolver }) {
+
+// Ficha de un partido muestra los datos de la tarjeta, poco maquetado.
+// Si se llega desde una tarjeta, el partido viene en location.state;
+// si se abre la dirección a mano, se pide a la API.
+function PantallaPartido() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const { state } = useLocation();
+  const { data, error } = useFetch(
+    `https://api.pandascore.co/matches/${id}`,
+    import.meta.env.VITE_PANDASCORE_TOKEN,
+  );
+
+  const match = state?.match ?? data;
+
+  if (!match && !error) return <p>Cargando partido...</p>;
+  if (!match || match.opponents?.length !== 2) return <PantallaNoEncontrada />;
+
   const equipoA = match.opponents[0].opponent;
   const equipoB = match.opponents[1].opponent;
 
@@ -25,7 +41,7 @@ function PantallaPartido({ match, onVolver }) {
   const empezado = enDirecto || match.status === "finished";
   const ganador = GetMatchStatus(match);
 
-  // colores de marcador en la tarjeta
+  // Mismos colores de marcador que en la tarjeta
   let statusA = stylesFila.Draw;
   let statusB = stylesFila.Draw;
   if (ganador == equipoA.name) {
@@ -48,7 +64,7 @@ function PantallaPartido({ match, onVolver }) {
 
   return (
     <section className={styles.pagina}>
-      <button type="button" className={styles.volver} onClick={onVolver}>
+      <button type="button" className={styles.volver} onClick={() => navigate("/")}>
         ← Volver
       </button>
 
@@ -58,7 +74,11 @@ function PantallaPartido({ match, onVolver }) {
 
       <div className={styles.card}>
         <div className={styles.estado}>
-          {enDirecto ? <LiveChip /> : <span>{match.status === "finished" ? "End" : "Próximo"}</span>}
+          {enDirecto ? (
+            <LiveChip />
+          ) : (
+            <span>{match.status === "finished" ? "End" : "Próximo"}</span>
+          )}
           <span>BO{match.number_of_games}</span>
         </div>
         {fila(equipoA, match.results[0].score, statusA)}

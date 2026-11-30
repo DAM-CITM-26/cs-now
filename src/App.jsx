@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { Routes, Route } from "react-router";
 import Cabecera from "./components/Cabecera.jsx";
 import Pestanas from "./components/Pestanas.jsx";
 import PantallaHoy from "./pages/PantallaHoy.jsx";
 import PantallaPartido from "./pages/PantallaPartido.jsx";
 import PantallaRanking from "./pages/PantallaRanking.jsx";
 import PantallaFavoritos from "./pages/PantallaFavoritos.jsx";
+import PantallaNoEncontrada from "./pages/PantallaNoEncontrada.jsx";
 
 import styles from "./App.module.css";
 
@@ -25,35 +26,19 @@ const estado = {
 };
 
 function App() {
-  // Qué pantalla se está viendo: "hoy", "ranking" o "favoritos"
-  const [pantalla, setPantalla] = useState("hoy");
-  // El partido que está abierto (null = ninguno)
-  const [partidoAbierto, setPartidoAbierto] = useState(null);
-
-  // Al pulsar una pestaña, se cierra la ficha del partido
-  function cambiarPantalla(id) {
-    setPantalla(id);
-    setPartidoAbierto(null);
-  }
-
   return (
     <>
       <main className={styles.main}>
         <Cabecera />
-        {partidoAbierto !== null ? (
-          <PantallaPartido
-            match={partidoAbierto}
-            onVolver={() => setPartidoAbierto(null)}
-          />
-        ) : (
-          <>
-            {pantalla === "hoy" ? <PantallaHoy onAbrir={setPartidoAbierto} /> : ""}
-            {pantalla === "ranking" ? <PantallaRanking /> : ""}
-            {pantalla === "favoritos" ? <PantallaFavoritos /> : ""}
-          </>
-        )}
+        <Routes>
+          <Route path="/" element={<PantallaHoy />} />
+          <Route path="/partido/:id" element={<PantallaPartido />} />
+          <Route path="/ranking" element={<PantallaRanking />} />
+          <Route path="/favoritos" element={<PantallaFavoritos />} />
+          <Route path="*" element={<PantallaNoEncontrada />} />
+        </Routes>
       </main>
-      <Pestanas actual={pantalla} onCambio={cambiarPantalla} />
+      <Pestanas />
     </>
   );
 }

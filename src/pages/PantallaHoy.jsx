@@ -7,7 +7,7 @@ import { useFetchToken } from "../hooks/useFetchToken.js";
 //Running: https://api.pandascore.co/csgo/matches/running
 //Past: https://api.pandascore.co/csgo/matches/past
 //Todos: https://api.pandascore.co/csgo/matches
-function PantallaHoy({ onAbrir }) {
+function PantallaHoy() {
   const tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() - 1);
   const DateTomorrow = tomorrow.toISOString().split("T")[0];
@@ -58,7 +58,7 @@ function PantallaHoy({ onAbrir }) {
           </div>
           {matches.map((match) =>
             match.opponents?.length === 2 ? (
-              <TarjetaPartido key={match.id} match={match} onAbrir={onAbrir} />
+             <TarjetaPartido key={match.id} match={match} />
             ) : (
               ""
             ),

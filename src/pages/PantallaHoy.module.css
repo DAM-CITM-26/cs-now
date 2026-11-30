@@ -11,6 +11,16 @@
   gap: 10vh;
 }
 
+.RankingList {
+  width: 80vw;
+  align-items: center;
+  justify-content: center;
+  gap: 1vh;
+  display: flex;
+  flex-direction: column;
+  align-items: normal;
+}
+
 .main {
   align-items: center;
   display: flex;
@@ -26,4 +36,11 @@
 .logo {
   width: 75px;
   padding: 10px 0 10px 0;
+}
+
+.TeamName {
+}
+
+.NumRank {
+  size: 50%;
 }

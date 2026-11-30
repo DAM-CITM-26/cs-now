@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-export function useFetch(url, token) {
+export function useFetch(url) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -11,12 +11,14 @@ export function useFetch(url, token) {
     const controller = new AbortController();
     setLoading(true);
 
+    const headers = {
+      "x-api-key":
+        "cito_abf2b46d29c13f871a0b52d6533b836abfc2dd1a7d947ef1a68860a51d8880f9",
+    };
+
     fetch(url, {
       signal: controller.signal,
-      headers: {
-        Authorization: `Bearer ${token}`,
-        Accept: "application/json",
-      },
+      headers,
     })
       .then((response) => {
         if (!response.ok) throw new Error(`Error HTTP: ${response.status}`);

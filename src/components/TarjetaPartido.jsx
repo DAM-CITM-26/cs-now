@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router";
 import FilaEquipo from "./FilaEquipo";
 import { GetMatchStatus } from "../utils/GetMatchStatus.js";
 import styles from "./TarjetaPartido.module.css";
@@ -9,7 +10,8 @@ import LiveChip from "./LiveChip.jsx";
 import Chip from "./Chip.jsx";
 import LogoEquipo from "./LogoEquipo.jsx";
 
-function TarjetaPartido({ match, onAbrir }) {
+function TarjetaPartido({ match }) {
+  const navigate = useNavigate();
   const equipoA = match.opponents[0].opponent;
   const equipoB = match.opponents[1].opponent;
 
@@ -37,11 +39,11 @@ function TarjetaPartido({ match, onAbrir }) {
 
   return (
     <div>
-      {/* CAMBIO 1: al pulsar la tarjeta se avisa de qué partido es */}
-      <article
+      {/* Al pulsar la tarjeta se va a la dirección de ese partido */}
+      <a
         className={styles.card}
         style={{ cursor: "pointer" }}
-        onClick={() => onAbrir && onAbrir(match)}
+       onClick={() => navigate(`/partido/${match.id}`, { state: { match } })}
       >
         <div className={styles.row} style={{ justifyContent: "space-between" }}>
           <div className={styles.row} style={{ gap: "10%" }}>
@@ -113,7 +115,7 @@ function TarjetaPartido({ match, onAbrir }) {
               </div>
             )
           ) : (
-            /* CAMBIO 2: pulsar la campana no abre la ficha */
+            /* Pulsar la campana no abre la ficha (demomentoo¿)*/
             <span
               style={{ display: "contents" }}
               onClick={(e) => e.stopPropagation()}
@@ -122,7 +124,7 @@ function TarjetaPartido({ match, onAbrir }) {
             </span>
           )}
         </div>
-      </article>
+      </a>
     </div>
   );
 }

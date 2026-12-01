@@ -19,16 +19,37 @@ function PantallaHoy() {
     "K7ji2rSbsc3ua4H9lkO2HLCM0J2NMsTsGze_zlIVDjtRKEXkbjg",
   );
 
-  if (loading) return <p>Cargando partidos...</p>;
-  if (error) return <p>Error: {error}</p>;
-  if (!data) return null;
+  if (loading) {
+    return (
+      <div
+        className={styles.RankingList}
+        style={{
+          marginTop: "10px",
+          height: "65vh",
+          width: "auto",
+          alignItems: "center",
+        }}
+      >
+        {/*<img
+          src="src\iconos\CSNOW_Logo_Acento.png"
+          alt="CSNOW"
+          style={{ height: "20vh", width: "fit-content" }}
+        />*/}
+
+        <p className={styles.loading}>Cargando partidos de hoy...</p>
+      </div>
+    );
+  }
 
   const separated = {};
-  for (const match of data) {
-    if (!separated[match.league.name]) {
-      separated[match.league.name] = [match];
-    } else {
-      separated[match.league.name].push(match);
+
+  if (data) {
+    for (const match of data) {
+      if (!separated[match.league.name]) {
+        separated[match.league.name] = [match];
+      } else {
+        separated[match.league.name].push(match);
+      }
     }
   }
 
@@ -46,25 +67,29 @@ function PantallaHoy() {
   );
   return (
     <section className={styles.partidosList} style={{ marginTop: "10px" }}>
-      {Object.entries(separated).map(([league, matches]) => (
-        <div key={league} style={{ padding: "0 0 3vh 0" }}>
-          <div className={styles.column} style={{ justifyContent: "center" }}>
-            <Chip info={league} />
-            <img
-              src={matches[0].league.image_url}
-              alt={matches[0].league.name}
-              className={styles.logo}
-            />
+      {loading && <p>Cargando partidos...</p>}
+      {error ? <p>Error: {error}</p> : ""}
+
+      {data &&
+        Object.entries(separated).map(([league, matches]) => (
+          <div key={league} style={{ padding: "0 0 3vh 0" }}>
+            <div className={styles.column} style={{ justifyContent: "center" }}>
+              <Chip info={league} />
+              <img
+                src={matches[0].league.image_url}
+                alt={matches[0].league.name}
+                className={styles.logo}
+              />
+            </div>
+            {matches.map((match) =>
+              match.opponents?.length === 2 ? (
+                <TarjetaPartido key={match.id} match={match} />
+              ) : (
+                ""
+              ),
+            )}
           </div>
-          {matches.map((match) =>
-            match.opponents?.length === 2 ? (
-             <TarjetaPartido key={match.id} match={match} />
-            ) : (
-              ""
-            ),
-          )}
-        </div>
-      ))}
+        ))}
     </section>
   );
 }

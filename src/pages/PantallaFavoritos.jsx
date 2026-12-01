@@ -1,4 +1,6 @@
 import { useFetchToken } from "../hooks/useFetchToken.js";
+import styles from "../pages/PantallaHoy.module.css";
+
 //Próximos: https://api.pandascore.co/csgo/matches/upcoming
 //Running: https://api.pandascore.co/csgo/matches/running
 //Past: https://api.pandascore.co/csgo/matches/past
@@ -11,59 +13,80 @@ function PantallaFavoritos() {
     "K7ji2rSbsc3ua4H9lkO2HLCM0J2NMsTsGze_zlIVDjtRKEXkbjg",
   );
 
-  if (loading) return <p>Cargando partidos...</p>;
   if (error) return <p>Error: {error}</p>;
-  if (!data) return null;
 
-  const separated = {};
-  for (const match of data) {
-    if (!separated[match.league.name]) {
-      separated[match.league.name] = [match];
-    } else {
-      separated[match.league.name].push(match);
-    }
+  if (loading) {
+    return (
+      <div
+        className={styles.RankingList}
+        style={{
+          marginTop: "10px",
+          height: "65vh",
+          width: "auto",
+          alignItems: "center",
+        }}
+      >
+        {/*<img
+            src="src\iconos\CSNOW_Logo_Acento.png"
+            alt="CSNOW"
+            style={{ height: "20vh", width: "fit-content" }}
+          />*/}
+
+        <p className={styles.loading}>Cargando ranking...</p>
+      </div>
+    );
   }
 
-  Object.entries(separated).map(([league, matches]) =>
-    matches.forEach((match) => {
-      /*console.log(
+  const separated = {};
+  if (data) {
+    for (const match of data) {
+      if (!separated[match.league.name]) {
+        separated[match.league.name] = [match];
+      } else {
+        separated[match.league.name].push(match);
+      }
+    }
+    Object.entries(separated).map(([league, matches]) =>
+      matches.forEach((match) => {
+        /*console.log(
         match.opponents[0].opponent.name,
         "vs",
         match.opponents[1].opponent.name,
       );*/
-      console.log(match);
-    }),
-  );
-  //console.log(separated);
+        console.log(match);
+      }),
+    );
+    //console.log(separated);
+  }
 
   return (
     <div>
-      <h2>Pantalla de Favoritos</h2>
-
-      {Object.entries(separated).map(([league, matches]) => (
-        <>
-          <div>
-            <img
-              src={matches[0].league.image_url}
-              style={{ width: "20px" }}
-              alt={matches[0].league.name}
-            />
-            <h2>{league}</h2>
-          </div>
-
-          {matches.map((match) =>
-            match.opponents?.length === 2 ? (
+      {data &&
+        Object.entries(separated).map(([league, matches]) => (
+          <>
+            <h2>Pantalla de Favoritos</h2>
+            <div>
               <img
-                src={match.opponents[0].opponent.image_url}
+                src={matches[0].league.image_url}
                 style={{ width: "20px" }}
-                alt=""
+                alt={matches[0].league.name}
               />
-            ) : (
-              ""
-            ),
-          )}
-        </>
-      ))}
+              <h2>{league}</h2>
+            </div>
+
+            {matches.map((match) =>
+              match.opponents?.length === 2 ? (
+                <img
+                  src={match.opponents[0].opponent.image_url}
+                  style={{ width: "20px" }}
+                  alt=""
+                />
+              ) : (
+                ""
+              ),
+            )}
+          </>
+        ))}
     </div>
   );
 }

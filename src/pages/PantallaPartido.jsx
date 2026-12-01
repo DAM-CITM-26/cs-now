@@ -64,7 +64,11 @@ function PantallaPartido() {
 
   return (
     <section className={styles.pagina}>
-      <button type="button" className={styles.volver} onClick={() => navigate("/")}>
+      <button
+        type="button"
+        className={styles.volver}
+        onClick={() => navigate("/")}
+      >
         ← Volver
       </button>
 

@@ -2,6 +2,8 @@ import Chip from "../components/Chip.jsx";
 import TarjetaPartido from "../components/TarjetaPartido.jsx";
 import styles from "../pages/PantallaHoy.module.css";
 import { useFetchToken } from "../hooks/useFetchToken.js";
+import BotonNotificar from "../components/BotonNotificar.jsx";
+import BotonRetry from "../components/BotonRetry.jsx";
 
 //Próximos: https://api.pandascore.co/csgo/matches/upcoming
 //Running: https://api.pandascore.co/csgo/matches/running
@@ -14,10 +16,35 @@ function PantallaHoy() {
 
   const hoy = new Date().toISOString().split("T")[0];
 
-  const { data, loading, error } = useFetchToken(
+  const { data, loading, error, refetch } = useFetchToken(
     `https://api.pandascore.co/csgo/matches?range[begin_at]=${DateTomorrow}T00:00:00Z,${hoy}T23:59:59Z&sort=begin_at`,
     "K7ji2rSbsc3ua4H9lkO2HLCM0J2NMsTsGze_zlIVDjtRKEXkbjg",
   );
+
+  if (error) {
+    return (
+      <div
+        className={styles.RankingList}
+        style={{
+          marginTop: "10px",
+          height: "65vh",
+          width: "auto",
+          alignItems: "center",
+          gap: "10%",
+        }}
+      >
+        <div
+          className={styles.column}
+          style={{
+            gap: "50%",
+          }}
+        >
+          <p className={styles.loading}>Conexión perdida!</p>
+          <BotonRetry onToggle={refetch} />
+        </div>
+      </div>
+    );
+  }
 
   if (loading) {
     return (

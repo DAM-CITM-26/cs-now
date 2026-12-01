@@ -4,6 +4,11 @@ export function useFetchToken(url, token) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [retryCount, setRetryCount] = useState(0);
+  const refetch = () => {
+    setRetryCount((prev) => prev + 1);
+    console.log("Fetched");
+  };
 
   useEffect(() => {
     if (!url) return;
@@ -32,7 +37,7 @@ export function useFetchToken(url, token) {
       .finally(() => setLoading(false));
 
     return () => controller.abort();
-  }, [url, token]);
+  }, [url, token, retryCount]);
 
-  return { data, loading, error };
+  return { data, loading, error, refetch };
 }

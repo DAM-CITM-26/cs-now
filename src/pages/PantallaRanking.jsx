@@ -1,12 +1,13 @@
 import TarjetaRanking from "../components/TarjetaRanking.jsx";
 import { useFetch } from "../hooks/useFetch.js";
 import styles from "../pages/PantallaHoy.module.css";
+import BotonRetry from "../components/BotonRetry.jsx";
 
 //vrs: https://api.citoapi.com/api/v1/cs2/rankings/vrs
 //InfoEquipo: https://api.citoapi.com/api/v1/cs2/teams/{teamIdOrSlug}
 
 function PantallaRanking() {
-  const { data, loading, error } = useFetch(
+  const { data, loading, error, refetch } = useFetch(
     "https://api.citoapi.com/api/v1/cs2/rankings/vrs?10",
   );
 
@@ -34,8 +35,25 @@ function PantallaRanking() {
 
   if (error) {
     return (
-      <div className={styles.RankingList} style={{ marginTop: "10px" }}>
-        <p>Error: {error}</p>
+      <div
+        className={styles.RankingList}
+        style={{
+          marginTop: "10px",
+          height: "65vh",
+          width: "auto",
+          alignItems: "center",
+          gap: "10%",
+        }}
+      >
+        <div
+          className={styles.column}
+          style={{
+            gap: "50%",
+          }}
+        >
+          <p className={styles.loading}>Conexión perdida!</p>
+          <BotonRetry onToggle={refetch} />
+        </div>
       </div>
     );
   }

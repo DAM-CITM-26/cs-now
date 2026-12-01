@@ -1,0 +1,17 @@
+.retry {
+  background-position: center;
+  height: 45px;
+  width: 45px;
+  background-color: #ffffff00;
+
+  border-width: 0;
+}
+
+.retry:hover {
+  cursor: pointer;
+}
+
+.info {
+  margin-top: 40%;
+  color: var(--color-acento);
+}

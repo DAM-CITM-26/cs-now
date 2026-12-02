@@ -4,6 +4,11 @@ export function useFetch(url) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [retryCount, setRetryCount] = useState(0);
+  const refetch = () => {
+    setRetryCount((prev) => prev + 1);
+    console.log("Fetched");
+  };
 
   useEffect(() => {
     if (!url) return;
@@ -34,7 +39,7 @@ export function useFetch(url) {
       .finally(() => setLoading(false));
 
     return () => controller.abort();
-  }, [url]);
+  }, [url, retryCount]);
 
-  return { data, loading, error };
+  return { data, loading, error, refetch };
 }

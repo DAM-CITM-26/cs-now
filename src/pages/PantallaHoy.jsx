@@ -2,6 +2,8 @@ import Chip from "../components/Chip.jsx";
 import TarjetaPartido from "../components/TarjetaPartido.jsx";
 import styles from "../pages/PantallaHoy.module.css";
 import { useFetchToken } from "../hooks/useFetchToken.js";
+import BotonNotificar from "../components/BotonNotificar.jsx";
+import BotonRetry from "../components/BotonRetry.jsx";
 
 //Próximos: https://api.pandascore.co/csgo/matches/upcoming
 //Running: https://api.pandascore.co/csgo/matches/running
@@ -14,21 +16,67 @@ function PantallaHoy() {
 
   const hoy = new Date().toISOString().split("T")[0];
 
-  const { data, loading, error } = useFetchToken(
+  const { data, loading, error, refetch } = useFetchToken(
     `https://api.pandascore.co/csgo/matches?range[begin_at]=${DateTomorrow}T00:00:00Z,${hoy}T23:59:59Z&sort=begin_at`,
     "K7ji2rSbsc3ua4H9lkO2HLCM0J2NMsTsGze_zlIVDjtRKEXkbjg",
   );
 
-  if (loading) return <p>Cargando partidos...</p>;
-  if (error) return <p>Error: {error}</p>;
-  if (!data) return null;
+  if (error) {
+    return (
+      <div
+        className={styles.RankingList}
+        style={{
+          marginTop: "10px",
+          height: "65vh",
+          width: "auto",
+          alignItems: "center",
+          gap: "10%",
+        }}
+      >
+        <div
+          className={styles.column}
+          style={{
+            gap: "50%",
+          }}
+        >
+          <p className={styles.loading}>Conexión perdida!</p>
+          <BotonRetry onToggle={refetch} />
+        </div>
+      </div>
+    );
+  }
+
+  if (loading) {
+    return (
+      <div
+        className={styles.RankingList}
+        style={{
+          marginTop: "10px",
+          height: "65vh",
+          width: "auto",
+          alignItems: "center",
+        }}
+      >
+        {/*<img
+          src="src\iconos\CSNOW_Logo_Acento.png"
+          alt="CSNOW"
+          style={{ height: "20vh", width: "fit-content" }}
+        />*/}
+
+        <p className={styles.loading}>Cargando partidos de hoy...</p>
+      </div>
+    );
+  }
 
   const separated = {};
-  for (const match of data) {
-    if (!separated[match.league.name]) {
-      separated[match.league.name] = [match];
-    } else {
-      separated[match.league.name].push(match);
+
+  if (data) {
+    for (const match of data) {
+      if (!separated[match.league.name]) {
+        separated[match.league.name] = [match];
+      } else {
+        separated[match.league.name].push(match);
+      }
     }
   }
 
@@ -46,25 +94,29 @@ function PantallaHoy() {
   );
   return (
     <section className={styles.partidosList} style={{ marginTop: "10px" }}>
-      {Object.entries(separated).map(([league, matches]) => (
-        <div key={league} style={{ padding: "0 0 3vh 0" }}>
-          <div className={styles.column} style={{ justifyContent: "center" }}>
-            <Chip info={league} />
-            <img
-              src={matches[0].league.image_url}
-              alt={matches[0].league.name}
-              className={styles.logo}
-            />
+      {loading && <p>Cargando partidos...</p>}
+      {error ? <p>Error: {error}</p> : ""}
+
+      {data &&
+        Object.entries(separated).map(([league, matches]) => (
+          <div key={league} style={{ padding: "0 0 3vh 0" }}>
+            <div className={styles.column} style={{ justifyContent: "center" }}>
+              <Chip info={league} />
+              <img
+                src={matches[0].league.image_url}
+                alt={matches[0].league.name}
+                className={styles.logo}
+              />
+            </div>
+            {matches.map((match) =>
+              match.opponents?.length === 2 ? (
+                <TarjetaPartido key={match.id} match={match} />
+              ) : (
+                ""
+              ),
+            )}
           </div>
-          {matches.map((match) =>
-            match.opponents?.length === 2 ? (
-             <TarjetaPartido key={match.id} match={match} />
-            ) : (
-              ""
-            ),
-          )}
-        </div>
-      ))}
+        ))}
     </section>
   );
 }

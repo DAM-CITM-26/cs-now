@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import styles from "./PantallaNoEncontrada.module.css";
-import sinSenal from "../iconos/sinseñal.png";
+import sinSenal from "../iconos/HUD/6.png";
 
 // Pantalla para una dirección o un elemento que no existe.
 function PantallaNoEncontrada() {
@@ -14,7 +14,7 @@ function PantallaNoEncontrada() {
         className={styles.boton}
         style={{ display: "inline-block", textDecoration: "none" }}
       >
-        Volver al inicio
+        Volver
       </Link>
     </section>
   );

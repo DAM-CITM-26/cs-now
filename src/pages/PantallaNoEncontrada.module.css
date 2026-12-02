@@ -5,9 +5,7 @@
 }
 
 .icono {
-  width: 96px;
-  height: 96px;
-  object-fit: contain;
+  width: 45px;
 }
 
 .titulo {
@@ -23,9 +21,9 @@
   border: none;
   font: inherit;
   cursor: pointer;
-  padding: 10px 18px;
+  padding: 6px 12px;
   border-radius: 999px;
-  background: #445284;
+  background: var(--color-acento);
   color: #ffffff;
   font-weight: 600;
 }

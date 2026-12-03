@@ -43,7 +43,7 @@ function TarjetaPartido({ match }) {
       <a
         className={styles.card}
         style={{ cursor: "pointer" }}
-       onClick={() => navigate(`/partido/${match.id}`, { state: { match } })}
+        onClick={() => navigate(`/partido/${match.id}`, { state: { match } })}
       >
         <div className={styles.row} style={{ justifyContent: "space-between" }}>
           <div className={styles.row} style={{ gap: "10%" }}>

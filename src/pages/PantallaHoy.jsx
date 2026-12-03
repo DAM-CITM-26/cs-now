@@ -16,9 +16,17 @@ function PantallaHoy() {
 
   const hoy = new Date().toISOString().split("T")[0];
 
+<<<<<<< Updated upstream
   const { data, loading, error, refetch } = useFetchToken(
     `https://api.pandascore.co/csgo/matches?range[begin_at]=${DateTomorrow}T00:00:00Z,${hoy}T23:59:59Z&sort=begin_at`,
     "K7ji2rSbsc3ua4H9lkO2HLCM0J2NMsTsGze_zlIVDjtRKEXkbjg",
+=======
+  //Configurado con CloudFlare para evitar problemas con CORS
+  const WORKER_URL = "https://pandascore-proxy.andreu-narvaez.workers.dev";
+  //Consulta con nuestro use effect
+  const { data, loading, error, refetch } = useFetchToken(
+    `${WORKER_URL}/csgo/matches?range[begin_at]=${DateTomorrow}T00:00:00Z,${hoy}T23:59:59Z&sort=begin_at`,
+>>>>>>> Stashed changes
   );
 
   if (error) {

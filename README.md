@@ -33,20 +33,20 @@ VITE_PANDASCORE_TOKEN=tu_token
 
 ## Rutas
 
-| Ruta | Pantalla | Qué muestra |
-| --- | --- | --- |
-| `/` | `PantallaHoy` | Partidos de ayer y hoy, agrupados por liga |
-| `/partido/:id` | `PantallaPartido` | Ficha de un partido |
-| `/ranking` | `PantallaRanking` | Ranking VRS de equipos |
-| `/favoritos` | `PantallaFavoritos` | Partidos del día (favoritos, en desarrollo) |
-| `*` | `PantallaNoEncontrada` | Pantalla 404 con botón para volver al inicio |
+| Ruta           | Pantalla               | Qué muestra                                  |
+| -------------- | ---------------------- | -------------------------------------------- |
+| `/`            | `PantallaHoy`          | Partidos de ayer y hoy, agrupados por liga   |
+| `/partido/:id` | `PantallaPartido`      | Ficha de un partido                          |
+| `/ranking`     | `PantallaRanking`      | Ranking VRS de equipos                       |
+| `/favoritos`   | `PantallaFavoritos`    | Partidos del día (favoritos, en desarrollo)  |
+| `*`            | `PantallaNoEncontrada` | Pantalla 404 con botón para volver al inicio |
 
 ## Carpetas
 
 - `src/components`: componentes reutilizables
 - `src/pages`: una pantalla por fichero
 - `src/hooks`: hooks propios para pedir datos a las APIs
-- `src/data`: datos de ejemplo
+- `src/data`: apis
 - `src/utils`: funciones puras
 - `src/docs`: ejemplos de respuestas de las APIs (modelo de datos)
 - `src/iconos`: iconos de la interfaz (navegación, botones, países, mapas, HUD, redes...)
@@ -89,5 +89,4 @@ VITE_PANDASCORE_TOKEN=tu_token
 
 ### Datos y documentación
 
-- `src/data`: `equipos.json`, `partidos.json` y `torneos.json` (datos de ejemplo)
-- `src/docs`: `MatchEjemplo.json`, `EquipoEjemplo.json` y `PandaScoreEjemplo.json` (respuestas de ejemplo de las APIs)s
+- `docs`: `MatchEjemplo.json`, `EquipoEjemplo.json` y `PandaScoreEjemplo.json` (respuestas de ejemplo de las APIs)s

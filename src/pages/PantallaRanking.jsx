@@ -7,9 +7,20 @@ import BotonRetry from "../components/BotonRetry.jsx";
 //InfoEquipo: https://api.citoapi.com/api/v1/cs2/teams/{teamIdOrSlug}
 
 function PantallaRanking() {
+<<<<<<< Updated upstream
+=======
+  //Consulta con nuestro use effect: useFetch
+
+  const WORKER_URL = "https://citoranking-proxy.andreu-narvaez.workers.dev";
+  //Consulta con nuestro use effect
+>>>>>>> Stashed changes
   const { data, loading, error, refetch } = useFetch(
-    "https://api.citoapi.com/api/v1/cs2/rankings/vrs?10",
+    `${WORKER_URL}/api/v1/cs2/rankings/vrs?10`,
   );
+
+  /*const { data, loading, error, refetch } = useFetch(
+    "https://api.citoapi.com/api/v1/cs2/rankings/vrs?10",
+  );*/
 
   if (loading) {
     return (

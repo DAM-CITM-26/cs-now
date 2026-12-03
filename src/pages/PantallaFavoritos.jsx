@@ -10,9 +10,17 @@ import retry from "../iconos/Botones/Retry.png";
 
 function PantallaFavoritos() {
   const hoy = new Date().toISOString().split("T")[0];
+
+  //Configurado con CloudFlare para evitar problemas con CORS
+  const WORKER_URL = "https://pandascore-proxy.andreu-narvaez.workers.dev";
+  //Consulta con nuestro use effect
   const { data, loading, error, refetch } = useFetchToken(
+<<<<<<< Updated upstream
     `https://api.pandascore.co/csgo/matches?range[begin_at]=${hoy}T00:00:00Z,${hoy}T23:59:59Z&sort=begin_at`,
     "K7ji2rSbsc3ua4H9lkO2HLCM0J2NMsTsGze_zlIVDjtRKEXkbjg",
+=======
+    `${WORKER_URL}/csgo/matches?range[begin_at]=${hoy}T00:00:00Z,${hoy}T23:59:59Z&sort=begin_at`,
+>>>>>>> Stashed changes
   );
 
   if (error) {
@@ -90,26 +98,25 @@ function PantallaFavoritos() {
         Object.entries(separated).map(([league, matches]) => (
           <>
             <h2>Pantalla de Favoritos</h2>
-            <div>
+            <div className={styles.partidosList}>
               <img
                 src={matches[0].league.image_url}
                 style={{ width: "20px" }}
                 alt={matches[0].league.name}
               />
               <h2>{league}</h2>
+              {matches.map((match) =>
+                match.opponents?.length === 2 ? (
+                  <img
+                    src={match.opponents[0].opponent.image_url}
+                    style={{ width: "20px" }}
+                    alt=""
+                  />
+                ) : (
+                  ""
+                ),
+              )}
             </div>
-
-            {matches.map((match) =>
-              match.opponents?.length === 2 ? (
-                <img
-                  src={match.opponents[0].opponent.image_url}
-                  style={{ width: "20px" }}
-                  alt=""
-                />
-              ) : (
-                ""
-              ),
-            )}
           </>
         ))}
     </div>

@@ -9,12 +9,14 @@ import retry from "../iconos/Botones/Retry.png";
 //Todos: https://api.pandascore.co/csgo/matches
 
 function PantallaFavoritos() {
+  //Consulta con nuestro use effect: useFetch
+  //Fecha de consulta
   const hoy = new Date().toISOString().split("T")[0];
   const { data, loading, error, refetch } = useFetchToken(
     `https://api.pandascore.co/csgo/matches?range[begin_at]=${hoy}T00:00:00Z,${hoy}T23:59:59Z&sort=begin_at`,
-    "K7ji2rSbsc3ua4H9lkO2HLCM0J2NMsTsGze_zlIVDjtRKEXkbjg",
   );
 
+  //Si tiene un error muestra un mensaje de error
   if (error) {
     return (
       <div
@@ -40,6 +42,7 @@ function PantallaFavoritos() {
     );
   }
 
+  //Si está cargando, muestra el texto de cambiando
   if (loading) {
     return (
       <div
@@ -51,19 +54,15 @@ function PantallaFavoritos() {
           alignItems: "center",
         }}
       >
-        {/*<img
-            src="src\iconos\CSNOW_Logo_Acento.png"
-            alt="CSNOW"
-            style={{ height: "20vh", width: "fit-content" }}
-          />*/}
-
         <p className={styles.loading}>Cargando ranking...</p>
       </div>
     );
   }
 
+  //Separamos los partidos por torneo, cada torneo tendrá una lista de partidos
   const separated = {};
   if (data) {
+    //Comprobamos si existen datos
     for (const match of data) {
       if (!separated[match.league.name]) {
         separated[match.league.name] = [match];

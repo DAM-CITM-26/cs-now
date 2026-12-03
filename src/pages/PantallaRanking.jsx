@@ -7,6 +7,8 @@ import BotonRetry from "../components/BotonRetry.jsx";
 //InfoEquipo: https://api.citoapi.com/api/v1/cs2/teams/{teamIdOrSlug}
 
 function PantallaRanking() {
+  //Consulta con nuestro use effect: useFetch
+
   const { data, loading, error, refetch } = useFetch(
     "https://api.citoapi.com/api/v1/cs2/rankings/vrs?10",
   );
@@ -22,12 +24,6 @@ function PantallaRanking() {
           alignItems: "center",
         }}
       >
-        {/*<img
-          src="src\iconos\CSNOW_Logo_Acento.png"
-          alt="CSNOW"
-          style={{ height: "20vh", width: "fit-content" }}
-        />*/}
-
         <p className={styles.loading}>Cargando ranking...</p>
       </div>
     );

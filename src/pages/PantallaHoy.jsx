@@ -10,17 +10,18 @@ import BotonRetry from "../components/BotonRetry.jsx";
 //Past: https://api.pandascore.co/csgo/matches/past
 //Todos: https://api.pandascore.co/csgo/matches
 function PantallaHoy() {
+  //Fechas de prueba
   const tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() - 1);
   const DateTomorrow = tomorrow.toISOString().split("T")[0];
-
   const hoy = new Date().toISOString().split("T")[0];
 
+  //Consulta con nuestro use effect
   const { data, loading, error, refetch } = useFetchToken(
     `https://api.pandascore.co/csgo/matches?range[begin_at]=${DateTomorrow}T00:00:00Z,${hoy}T23:59:59Z&sort=begin_at`,
-    "K7ji2rSbsc3ua4H9lkO2HLCM0J2NMsTsGze_zlIVDjtRKEXkbjg",
   );
 
+  //Si tiene un error muestra un mensaje de error
   if (error) {
     return (
       <div
@@ -46,6 +47,7 @@ function PantallaHoy() {
     );
   }
 
+  //Si está cargando, muestra el texto de cambiando
   if (loading) {
     return (
       <div
@@ -57,20 +59,15 @@ function PantallaHoy() {
           alignItems: "center",
         }}
       >
-        {/*<img
-          src="src\iconos\CSNOW_Logo_Acento.png"
-          alt="CSNOW"
-          style={{ height: "20vh", width: "fit-content" }}
-        />*/}
-
         <p className={styles.loading}>Cargando partidos de hoy...</p>
       </div>
     );
   }
 
+  //Separamos los partidos por torneo, cada torneo tendrá una lista de partidos
   const separated = {};
-
   if (data) {
+    //Comprobamos si existen datos
     for (const match of data) {
       if (!separated[match.league.name]) {
         separated[match.league.name] = [match];
@@ -82,15 +79,13 @@ function PantallaHoy() {
 
   //console.log(separated);
 
-  Object.entries(separated).map(([league, matches]) =>
-    matches.forEach((match) => {
-      /*console.log(
-        match.opponents[0].opponent.name,
-        "vs",
-        match.opponents[1].opponent.name,
-      );*/
-      console.log(match);
-    }),
+  Object.entries(separated).map(
+    (
+      [league, matches], //Muestra todos los partidos por consola
+    ) =>
+      matches.forEach((match) => {
+        console.log(match);
+      }),
   );
   return (
     <section className={styles.partidosList} style={{ marginTop: "10px" }}>
@@ -110,7 +105,7 @@ function PantallaHoy() {
             </div>
             {matches.map((match) =>
               match.opponents?.length === 2 ? (
-                <TarjetaPartido key={match.id} match={match} />
+                <TarjetaPartido key={match.id} match={match} /> //Un partido por tarjeta (2 equipos)
               ) : (
                 ""
               ),

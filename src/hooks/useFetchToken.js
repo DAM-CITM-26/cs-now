@@ -1,10 +1,14 @@
 import { useState, useEffect } from "react";
 
-export function useFetchToken(url, token) {
+export function useFetchToken(url) {
+  //Variables para mostrar el estado
+  const token = import.meta.env.VITE_PANDASCORE_TOKEN;
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [retryCount, setRetryCount] = useState(0);
+
+  //Refetch para volver a hacer la consulta
   const refetch = () => {
     setRetryCount((prev) => prev + 1);
     console.log("Fetched");
@@ -15,6 +19,8 @@ export function useFetchToken(url, token) {
 
     const controller = new AbortController();
     setLoading(true);
+
+    //Fetch, intento, respuesta
 
     fetch(url, {
       signal: controller.signal,
@@ -39,5 +45,5 @@ export function useFetchToken(url, token) {
     return () => controller.abort();
   }, [url, token, retryCount]);
 
-  return { data, loading, error, refetch };
+  return { data, loading, error, refetch }; //Devuelve los valores a la pantalla
 }

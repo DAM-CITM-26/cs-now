@@ -1,10 +1,14 @@
 import { useState, useEffect } from "react";
 
+//Variables para mostrar el estado
 export function useFetch(url) {
+  const token = import.meta.env.VITE_CITO_TOKEN;
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [retryCount, setRetryCount] = useState(0);
+
+  //Refetch para volver a hacer la consulta
   const refetch = () => {
     setRetryCount((prev) => prev + 1);
     console.log("Fetched");
@@ -17,10 +21,10 @@ export function useFetch(url) {
     setLoading(true);
 
     const headers = {
-      "x-api-key":
-        "cito_abf2b46d29c13f871a0b52d6533b836abfc2dd1a7d947ef1a68860a51d8880f9",
+      "x-api-key": token,
     };
 
+    //Fetch, intento, respuesta
     fetch(url, {
       signal: controller.signal,
       headers,
@@ -39,7 +43,7 @@ export function useFetch(url) {
       .finally(() => setLoading(false));
 
     return () => controller.abort();
-  }, [url, retryCount]);
+  }, [url, token, retryCount]);
 
-  return { data, loading, error, refetch };
+  return { data, loading, error, refetch }; //Devuelve los valores a la pantalla
 }

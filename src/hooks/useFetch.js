@@ -1,33 +1,31 @@
 import { useState, useEffect } from "react";
 
-//Variables para mostrar el estado
 export function useFetch(url) {
-  const token = import.meta.env.VITE_CITO_TOKEN;
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [retryCount, setRetryCount] = useState(0);
 
-  //Refetch para volver a hacer la consulta
   const refetch = () => {
     setRetryCount((prev) => prev + 1);
-    console.log("Fetched");
+    console.log("Reintentando petición...");
   };
 
   useEffect(() => {
     if (!url) return;
 
     const controller = new AbortController();
+
+    // Reseteamos estados al iniciar o reintentar
     setLoading(true);
+    setError(null);
 
-    const headers = {
-      "x-api-key": token,
-    };
-
-    //Fetch, intento, respuesta
     fetch(url, {
       signal: controller.signal,
-      headers,
+      headers: {
+        Accept: "application/json",
+        // Ya no enviamos Authorization aquí: el Cloudflare Worker lo gestiona
+      },
     })
       .then((response) => {
         if (!response.ok) throw new Error(`Error HTTP: ${response.status}`);
@@ -43,7 +41,7 @@ export function useFetch(url) {
       .finally(() => setLoading(false));
 
     return () => controller.abort();
-  }, [url, token, retryCount]);
+  }, [url, retryCount]); // Quitamos token de las dependencias
 
-  return { data, loading, error, refetch }; //Devuelve los valores a la pantalla
+  return { data, loading, error, refetch };
 }

@@ -1,4 +1,4 @@
-import { useFetchToken } from "../hooks/useFetchToken.js";
+import { useFetch } from "../hooks/useFetch.js";
 import styles from "../pages/PantallaHoy.module.css";
 import BotonRetry from "../components/BotonRetry.jsx";
 import retry from "../iconos/Botones/Retry.png";
@@ -9,18 +9,15 @@ import retry from "../iconos/Botones/Retry.png";
 //Todos: https://api.pandascore.co/csgo/matches
 
 function PantallaFavoritos() {
-  //Consulta con nuestro use effect: useFetch
-  //Fecha de consulta
   const hoy = new Date().toISOString().split("T")[0];
 
   //Configurado con CloudFlare para evitar problemas con CORS
   const WORKER_URL = "https://pandascore-proxy.andreu-narvaez.workers.dev";
   //Consulta con nuestro use effect
-  const { data, loading, error, refetch } = useFetchToken(
-    `https://api.pandascore.co/csgo/matches?range[begin_at]=${hoy}T00:00:00Z,${hoy}T23:59:59Z&sort=begin_at`,
+  const { data, loading, error, refetch } = useFetch(
+    `${WORKER_URL}/csgo/matches?range[begin_at]=${hoy}T00:00:00Z,${hoy}T23:59:59Z&sort=begin_at`,
   );
 
-  //Si tiene un error muestra un mensaje de error
   if (error) {
     return (
       <div
@@ -46,7 +43,6 @@ function PantallaFavoritos() {
     );
   }
 
-  //Si está cargando, muestra el texto de cambiando
   if (loading) {
     return (
       <div
@@ -58,15 +54,19 @@ function PantallaFavoritos() {
           alignItems: "center",
         }}
       >
+        {/*<img
+            src="src\iconos\CSNOW_Logo_Acento.png"
+            alt="CSNOW"
+            style={{ height: "20vh", width: "fit-content" }}
+          />*/}
+
         <p className={styles.loading}>Cargando ranking...</p>
       </div>
     );
   }
 
-  //Separamos los partidos por torneo, cada torneo tendrá una lista de partidos
   const separated = {};
   if (data) {
-    //Comprobamos si existen datos
     for (const match of data) {
       if (!separated[match.league.name]) {
         separated[match.league.name] = [match];

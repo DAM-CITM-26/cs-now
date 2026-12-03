@@ -9,9 +9,16 @@ import BotonRetry from "../components/BotonRetry.jsx";
 function PantallaRanking() {
   //Consulta con nuestro use effect: useFetch
 
+  const WORKER_URL = "https://citoranking-proxy.andreu-narvaez.workers.dev";
+  //Consulta con nuestro use effect
+
   const { data, loading, error, refetch } = useFetch(
-    "https://api.citoapi.com/api/v1/cs2/rankings/vrs?10",
+    `${WORKER_URL}/api/v1/cs2/rankings/vrs?10`,
   );
+
+  /*const { data, loading, error, refetch } = useFetch(
+    "https://api.citoapi.com/api/v1/cs2/rankings/vrs?10",
+  );*/
 
   if (loading) {
     return (

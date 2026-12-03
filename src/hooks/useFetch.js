@@ -5,25 +5,27 @@ export function useFetch(url) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [retryCount, setRetryCount] = useState(0);
+
   const refetch = () => {
     setRetryCount((prev) => prev + 1);
-    console.log("Fetched");
+    console.log("Reintentando petición...");
   };
 
   useEffect(() => {
     if (!url) return;
 
     const controller = new AbortController();
-    setLoading(true);
 
-    const headers = {
-      "x-api-key":
-        "cito_abf2b46d29c13f871a0b52d6533b836abfc2dd1a7d947ef1a68860a51d8880f9",
-    };
+    // Reseteamos estados al iniciar o reintentar
+    setLoading(true);
+    setError(null);
 
     fetch(url, {
       signal: controller.signal,
-      headers,
+      headers: {
+        Accept: "application/json",
+        // Ya no enviamos Authorization aquí: el Cloudflare Worker lo gestiona
+      },
     })
       .then((response) => {
         if (!response.ok) throw new Error(`Error HTTP: ${response.status}`);
@@ -39,7 +41,7 @@ export function useFetch(url) {
       .finally(() => setLoading(false));
 
     return () => controller.abort();
-  }, [url, retryCount]);
+  }, [url, retryCount]); // Quitamos token de las dependencias
 
   return { data, loading, error, refetch };
 }

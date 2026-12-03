@@ -1,7 +1,7 @@
 import Chip from "../components/Chip.jsx";
 import TarjetaPartido from "../components/TarjetaPartido.jsx";
 import styles from "../pages/PantallaHoy.module.css";
-import { useFetchToken } from "../hooks/useFetchToken.js";
+import { useFetch } from "../hooks/useFetch.js";
 import BotonNotificar from "../components/BotonNotificar.jsx";
 import BotonRetry from "../components/BotonRetry.jsx";
 
@@ -19,7 +19,7 @@ function PantallaHoy() {
   //Configurado con CloudFlare para evitar problemas con CORS
   const WORKER_URL = "https://pandascore-proxy.andreu-narvaez.workers.dev";
   //Consulta con nuestro use effect
-  const { data, loading, error, refetch } = useFetchToken(
+  const { data, loading, error, refetch } = useFetch(
     `${WORKER_URL}/csgo/matches?range[begin_at]=${hoy}T00:00:00Z,${DateTomorrow}T23:59:59Z&sort=begin_at`,
   );
 

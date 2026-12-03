@@ -6,6 +6,7 @@ App web para seguir los partidos y el ranking de Counter-Strike 2: partidos del 
 
 ```bash
 npm install
+npm install react-router
 npm run dev
 ```
 

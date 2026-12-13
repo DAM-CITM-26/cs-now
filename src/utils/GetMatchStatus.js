@@ -5,3 +5,5 @@ export function GetMatchStatus(partido) {
     return partido.opponents[1].opponent.name;
   return null;
 }
+
+

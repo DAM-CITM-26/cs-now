@@ -21,6 +21,8 @@ function BotonNotificar({ matchId, onToggle }) {
       type="button"
       onClick={handleClick}
       className={`${styles.idle} ${activo ? styles.active : ""}`}
+      aria-label="Notificar este partido"
+      title="Notificar"
     ></button>
   );
 }

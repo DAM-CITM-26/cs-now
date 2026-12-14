@@ -2,6 +2,7 @@ import { useLocation, useNavigate, useParams } from "react-router";
 import Chip from "../components/Chip.jsx";
 import LiveChip from "../components/LiveChip.jsx";
 import LogoEquipo from "../components/LogoEquipo.jsx";
+import BotonFavorito from "../components/BotonFavorito.jsx";
 import Marcador from "../components/Marcador.jsx";
 import stylesFila from "../components/FilaEquipo.module.css";
 import { GetMatchStatus } from "../utils/GetMatchStatus.js";
@@ -42,21 +43,30 @@ function PantallaPartido() {
   const ganador = GetMatchStatus(match);
 
   // Mismos colores de marcador que en la tarjeta
-  let statusA = stylesFila.Draw;
-  let statusB = stylesFila.Draw;
+  let statusA = stylesFila.DrawBig;
+  let statusB = stylesFila.DrawBig;
   if (ganador == equipoA.name) {
-    statusA = stylesFila.Winning;
-    statusB = stylesFila.Losing;
+    statusA = stylesFila.WinningBig;
+    statusB = stylesFila.LosingBig;
   } else if (ganador == equipoB.name) {
-    statusB = stylesFila.Winning;
-    statusA = stylesFila.Losing;
+    statusB = stylesFila.WinningBig;
+    statusA = stylesFila.LosingBig;
   }
 
   const fila = (equipo, puntos, status) => (
-    <div className={styles.fila}>
+    <div className={styles.column}>
       <div className={styles.equipo}>
-        <LogoEquipo equipo={equipo} />
+        <img
+          src={
+            equipo.dark_mode_image_url != null
+              ? equipo.dark_mode_image_url
+              : equipo.image_url
+          }
+          alt={equipo.name}
+          style={{ width: "75px", height: "75px", objectFit: "contain" }}
+        />
         <span>{equipo.name}</span>
+        <BotonFavorito equipo={equipo} />
       </div>
       {empezado && <Marcador rondas={puntos} status={status} />}
     </div>
@@ -85,8 +95,10 @@ function PantallaPartido() {
           )}
           <span>BO{match.number_of_games}</span>
         </div>
-        {fila(equipoA, match.results[0].score, statusA)}
-        {fila(equipoB, match.results[1].score, statusB)}
+        <div className={styles.row}>
+          {fila(equipoA, match.results[0].score, statusA)}
+          {fila(equipoB, match.results[1].score, statusB)}
+        </div>
       </div>
 
       <div className={styles.card}>

@@ -1,0 +1,25 @@
+.idle {
+  background-image: url(/src/iconos/Botones/Corazon1.png);
+  background-size: cover;
+  background-position: center;
+  height: 35px;
+  width: 35px;
+  background-color: none;
+  border-radius: 60%;
+  border-width: 0.2px;
+  border-color: rgb(137, 137, 137);
+  border-style: solid;
+
+  position: relative;
+  top: -135px;
+  right: -45px;
+}
+
+.active {
+  background-image: url(/src/iconos/Botones/Corazon.png);
+  border-color: var(--color-acento);
+}
+
+.idle:hover {
+  cursor: pointer;
+}

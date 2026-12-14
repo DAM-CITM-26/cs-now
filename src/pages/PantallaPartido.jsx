@@ -2,6 +2,7 @@ import { Navigate, useLocation, useNavigate, useParams } from "react-router";
 import Chip from "../components/Chip.jsx";
 import LiveChip from "../components/LiveChip.jsx";
 import LogoEquipo from "../components/LogoEquipo.jsx";
+import BotonFavorito from "../components/BotonFavorito.jsx";
 import Marcador from "../components/Marcador.jsx";
 import stylesFila from "../components/FilaEquipo.module.css";
 import { GetMatchStatus } from "../utils/GetMatchStatus.js";
@@ -69,6 +70,7 @@ if (!match || match.opponents?.length !== 2) {
           style={{ width: "75px", height: "75px", objectFit: "contain" }}
         />
         <span>{equipo.name}</span>
+        <BotonFavorito equipo={equipo} />
       </div>
       {empezado && <Marcador rondas={puntos} status={status} />}
     </div>

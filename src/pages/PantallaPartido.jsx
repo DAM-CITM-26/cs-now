@@ -1,4 +1,4 @@
-import { useLocation, useNavigate, useParams } from "react-router";
+import { Navigate, useLocation, useNavigate, useParams } from "react-router";
 import Chip from "../components/Chip.jsx";
 import LiveChip from "../components/LiveChip.jsx";
 import LogoEquipo from "../components/LogoEquipo.jsx";
@@ -32,7 +32,11 @@ function PantallaPartido() {
   const match = state?.match ?? data;
 
   if (!match && !error) return <p>Cargando partido...</p>;
-  if (!match || match.opponents?.length !== 2) return <PantallaNoEncontrada />;
+ // Si el partido no existe, se redirige a una direccion que no existe
+// Asi la barra de pestanas no marca ninguna
+if (!match || match.opponents?.length !== 2) {
+  return <Navigate to="/no-encontrado" replace />;
+}
 
   const equipoA = match.opponents[0].opponent;
   const equipoB = match.opponents[1].opponent;

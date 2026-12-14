@@ -1,3 +1,7 @@
+:root {
+  --size: 50px;
+}
+
 .Winning {
   color: var(--color-ganador);
   font-weight: 700;
@@ -10,6 +14,23 @@
 .Draw {
   color: var(--color-extra);
   font-weight: 700;
+}
+
+.WinningBig {
+  color: var(--color-ganador);
+  font-weight: 700;
+  font-size: var(--size);
+}
+.LosingBig {
+  color: var(--color-peligro);
+  font-weight: 700;
+  font-size: var(--size);
+}
+
+.DrawBig {
+  color: var(--color-extra);
+  font-weight: 700;
+  font-size: var(--size);
 }
 
 .Global {

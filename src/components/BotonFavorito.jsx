@@ -1,19 +1,27 @@
 import { useState } from "react";
 import styles from "./BotonFavorito.module.css";
 
-function BotonFavorito({ equipo, onToggle }) {
-  const [activo, SetEstado] = useState(false);
+import { useContext } from "react";
+import { favoritosContext } from "../context/favoritosContext.js";
+
+function BotonFavorito({ equipo }) {
+  const { favoritos, setFavoritos } = useContext(favoritosContext);
+
+  const activo = favoritos.some((item) => item.name === equipo.name);
+
+  //const activo = favoritos.some((item) => item.name === equipo.name);
   const handleClick = (e) => {
     e.preventDefault();
     e.stopPropagation(); //según gemini, evita que el click se vaya hasta el padre
     const nuevoEstado = !activo;
-    SetEstado(nuevoEstado);
 
-    console.log(equipo.name);
-
-    if (onToggle) {
-      onToggle(equipo, nuevoEstado);
+    if (!nuevoEstado) {
+      setFavoritos((prev) => prev.filter((item) => item.name !== equipo.name));
+    } else {
+      setFavoritos((prev) => [...prev, equipo]);
     }
+    console.log("Añadido: " + equipo.name);
+    console.log(favoritos);
   };
 
   return (

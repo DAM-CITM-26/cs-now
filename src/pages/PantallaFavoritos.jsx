@@ -1,8 +1,9 @@
 import { useFetch } from "../hooks/useFetch.js";
 import styles from "../pages/PantallaHoy.module.css";
 import BotonRetry from "../components/BotonRetry.jsx";
-import retry from "../iconos/Botones/Retry.png";
 
+import { useContext } from "react";
+import { favoritosContext } from "../context/favoritosContext.js";
 //Próximos: https://api.pandascore.co/csgo/matches/upcoming
 //Running: https://api.pandascore.co/csgo/matches/running
 //Past: https://api.pandascore.co/csgo/matches/past
@@ -10,6 +11,7 @@ import retry from "../iconos/Botones/Retry.png";
 
 function PantallaFavoritos() {
   const hoy = new Date().toISOString().split("T")[0];
+  const { favoritos, setFavoritos } = useContext(favoritosContext);
 
   //Configurado con CloudFlare para evitar problemas con CORS
   const WORKER_URL = "https://pandascore-proxy.andreu-narvaez.workers.dev";

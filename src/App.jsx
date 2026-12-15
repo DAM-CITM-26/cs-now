@@ -8,6 +8,7 @@ import PantallaFavoritos from "./pages/PantallaFavoritos.jsx";
 import PantallaNoEncontrada from "./pages/PantallaNoEncontrada.jsx";
 
 import styles from "./App.module.css";
+import FavoritosCompo from "./context/FavoritosCompo.jsx";
 
 function cargar(clave, inicial) {
   const guardado = localStorage.getItem("cs-now-" + clave);
@@ -28,17 +29,19 @@ const estado = {
 function App() {
   return (
     <>
-      <main className={styles.main}>
-        <Cabecera />
-        <Routes>
-          <Route path="/" element={<PantallaHoy />} />
-          <Route path="/partido/:id" element={<PantallaPartido />} />
-          <Route path="/ranking" element={<PantallaRanking />} />
-          <Route path="/favoritos" element={<PantallaFavoritos />} />
-          <Route path="*" element={<PantallaNoEncontrada />} />
-        </Routes>
-      </main>
-      <Pestanas />
+      <FavoritosCompo>
+        <main className={styles.main}>
+          <Cabecera />
+          <Routes>
+            <Route path="/" element={<PantallaHoy />} />
+            <Route path="/partido/:id" element={<PantallaPartido />} />
+            <Route path="/ranking" element={<PantallaRanking />} />
+            <Route path="/favoritos" element={<PantallaFavoritos />} />
+            <Route path="*" element={<PantallaNoEncontrada />} />
+          </Routes>
+        </main>
+        <Pestanas />
+      </FavoritosCompo>
     </>
   );
 }

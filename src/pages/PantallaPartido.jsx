@@ -7,7 +7,6 @@ import Marcador from "../components/Marcador.jsx";
 import stylesFila from "../components/FilaEquipo.module.css";
 import { GetMatchStatus } from "../utils/GetMatchStatus.js";
 import { useFetch } from "../hooks/useFetch.js";
-import PantallaNoEncontrada from "./PantallaNoEncontrada.jsx";
 import styles from "./PantallaPartido.module.css";
 
 function formatearFecha(fecha) {
@@ -25,6 +24,7 @@ function PantallaPartido() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { state } = useLocation();
+
   const { data, error } = useFetch(
     `https://api.pandascore.co/matches/${id}`,
     import.meta.env.VITE_PANDASCORE_TOKEN,
@@ -33,11 +33,11 @@ function PantallaPartido() {
   const match = state?.match ?? data;
 
   if (!match && !error) return <p>Cargando partido...</p>;
- // Si el partido no existe, se redirige a una direccion que no existe
-// Asi la barra de pestanas no marca ninguna
-if (!match || match.opponents?.length !== 2) {
-  return <Navigate to="/no-encontrado" replace />;
-}
+  // Si el partido no existe, se redirige a una direccion que no existe
+  // Asi la barra de pestanas no marca ninguna
+  if (!match || match.opponents?.length !== 2) {
+    return <Navigate to="/no-encontrado" replace />;
+  }
 
   const equipoA = match.opponents[0].opponent;
   const equipoB = match.opponents[1].opponent;

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { favoritosContext } from "./favoritosContext";
+import { favoritosContext } from "./FavoritosContext";
 
 function FavoritosCompo({ children }) {
   const [favoritos, setFavoritos] = useState([]);

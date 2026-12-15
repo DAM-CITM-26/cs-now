@@ -1,15 +1,21 @@
 import { useFetch } from "../hooks/useFetch.js";
 import styles from "../pages/PantallaHoy.module.css";
 import BotonRetry from "../components/BotonRetry.jsx";
+import TarjetaPartido from "../components/TarjetaPartido.jsx";
+import Chip from "../components/Chip.jsx";
 
 import { useContext } from "react";
-import { favoritosContext } from "../context/favoritosContext.js";
+import { favoritosContext } from "../context/FavoritosContext.js";
 //Próximos: https://api.pandascore.co/csgo/matches/upcoming
 //Running: https://api.pandascore.co/csgo/matches/running
 //Past: https://api.pandascore.co/csgo/matches/past
 //Todos: https://api.pandascore.co/csgo/matches
 
 function PantallaFavoritos() {
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  const DateTomorrow = tomorrow.toISOString().split("T")[0];
+
   const hoy = new Date().toISOString().split("T")[0];
   const { favoritos, setFavoritos } = useContext(favoritosContext);
 
@@ -17,7 +23,7 @@ function PantallaFavoritos() {
   const WORKER_URL = "https://pandascore-proxy.andreu-narvaez.workers.dev";
   //Consulta con nuestro use effect
   const { data, loading, error, refetch } = useFetch(
-    `${WORKER_URL}/csgo/matches?range[begin_at]=${hoy}T00:00:00Z,${hoy}T23:59:59Z&sort=begin_at`,
+    `${WORKER_URL}/csgo/matches?range[begin_at]=${hoy}T00:00:00Z,${DateTomorrow}T23:59:59Z&sort=begin_at`,
   );
 
   if (error) {
@@ -77,46 +83,35 @@ function PantallaFavoritos() {
       }
     }
     Object.entries(separated).map(([league, matches]) =>
-      matches.forEach((match) => {
-        /*console.log(
-        match.opponents[0].opponent.name,
-        "vs",
-        match.opponents[1].opponent.name,
-      );*/
-        console.log(match);
-      }),
+      matches.forEach((match) => {}),
     );
-    //console.log(separated);
   }
 
+  const partidosFavoritos = Object.values(separated)
+    .flat()
+    .filter((match) => {
+      if (match.status === "finished") return false;
+      if (match.opponents?.length !== 2) return false;
+
+      const equipoA = match.opponents[0].opponent.name;
+      const equipoB = match.opponents[1].opponent.name;
+      return favoritos.some(
+        (fav) => fav.name === equipoA || fav.name === equipoB,
+      );
+    });
+
   return (
-    <div>
-      {data &&
-        Object.entries(separated).map(([league, matches]) => (
-          <>
-            <h2>Pantalla de Favoritos</h2>
-            <div className={styles.partidosList}>
-              <img
-                src={matches[0].league.image_url}
-                style={{ width: "20px" }}
-                alt={matches[0].league.name}
-              />
-              <h2>{league}</h2>
-              {matches.map((match) =>
-                match.opponents?.length === 2 ? (
-                  <img
-                    src={match.opponents[0].opponent.image_url}
-                    style={{ width: "20px" }}
-                    alt=""
-                  />
-                ) : (
-                  ""
-                ),
-              )}
-            </div>
-          </>
+    <section className={styles.partidosList} style={{ marginTop: "10px" }}>
+      <div className={styles.column} style={{ justifyContent: "center" }}>
+        <Chip info={"Favoritos"} />
+      </div>
+
+      <div>
+        {partidosFavoritos.map((match) => (
+          <TarjetaPartido key={match.id} match={match} />
         ))}
-    </div>
+      </div>
+    </section>
   );
 }
 

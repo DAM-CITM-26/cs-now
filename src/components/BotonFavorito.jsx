@@ -2,7 +2,7 @@ import { useState } from "react";
 import styles from "./BotonFavorito.module.css";
 
 import { useContext } from "react";
-import { favoritosContext } from "../context/favoritosContext.js";
+import { favoritosContext } from "../context/FavoritosContext.js";
 
 function BotonFavorito({ equipo }) {
   const { favoritos, setFavoritos } = useContext(favoritosContext);

@@ -64,6 +64,7 @@ function PantallaHoy() {
     );
   }
 
+  //Separamos toda la información por torneos
   const separated = {};
 
   if (data) {

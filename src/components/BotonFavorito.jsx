@@ -20,8 +20,8 @@ function BotonFavorito({ equipo }) {
     } else {
       setFavoritos((prev) => [...prev, equipo]);
     }
-    console.log("Añadido: " + equipo.name);
-    console.log(favoritos);
+    /*console.log("Añadido: " + equipo.name);
+    console.log(favoritos);*/
   };
 
   return (

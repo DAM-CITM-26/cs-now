@@ -59,12 +59,6 @@ function PantallaHoy() {
           alignItems: "center",
         }}
       >
-        {/*<img
-          src="src\iconos\CSNOW_Logo_Acento.png"
-          alt="CSNOW"
-          style={{ height: "20vh", width: "fit-content" }}
-        />*/}
-
         <p className={styles.loading}>Cargando partidos de hoy...</p>
       </div>
     );
@@ -82,16 +76,9 @@ function PantallaHoy() {
     }
   }
 
-  //console.log(separated);
-
   Object.entries(separated).map(([league, matches]) =>
     matches.forEach((match) => {
-      /*console.log(
-        match.opponents[0].opponent.name,
-        "vs",
-        match.opponents[1].opponent.name,
-      );*/
-      console.log(match);
+      //console.log(match);
     }),
   );
   return (

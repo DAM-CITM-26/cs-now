@@ -12,10 +12,6 @@ function PantallaRanking() {
     `${WORKER_URL}/api/v1/cs2/rankings/vrs?10`,
   );
 
-  /*const { data, loading, error, refetch } = useFetch(
-    "https://api.citoapi.com/api/v1/cs2/rankings/vrs?10",
-  );*/
-
   if (loading) {
     return (
       <div
@@ -27,12 +23,6 @@ function PantallaRanking() {
           alignItems: "center",
         }}
       >
-        {/*<img
-          src="src\iconos\CSNOW_Logo_Acento.png"
-          alt="CSNOW"
-          style={{ height: "20vh", width: "fit-content" }}
-        />*/}
-
         <p className={styles.loading}>Cargando ranking...</p>
       </div>
     );
@@ -73,13 +63,11 @@ function PantallaRanking() {
       }
     }
   }
-  //console.log(data.data);
 
-  console.log(separated);
+  //console.log(separated);
   return (
     <div className={styles.RankingList} style={{ marginTop: "10px" }}>
       {loading && <p>Cargando partidos...</p>}
-      {console.log(loading)}
       {error ? <p>Error: {error}</p> : ""}
       {Object.entries(separated).map(([teamname, teams]) =>
         teams.map((team) => <TarjetaRanking team={team} />),

@@ -10,17 +10,34 @@ import estrellaNormal from "../iconos/Navegacion/Ranking1.png";
 import estrellaActivo from "../iconos/Navegacion/Ranking.png";
 
 const PESTANAS = [
-  { id: "hoy", ruta: "/", normal: homeNormal, activo: homeActivo, texto: "Hoy" },
-  { id: "ranking", ruta: "/ranking", normal: trofeoNormal, activo: trofeoActivo, texto: "Ranking" },
-  { id: "favoritos", ruta: "/favoritos", normal: estrellaNormal, activo: estrellaActivo, texto: "Favoritos" },
+  {
+    id: "hoy",
+    ruta: "/",
+    normal: homeNormal,
+    activo: homeActivo,
+    texto: "Hoy",
+  },
+  {
+    id: "ranking",
+    ruta: "/ranking",
+    normal: trofeoNormal,
+    activo: trofeoActivo,
+    texto: "Ranking",
+  },
+  {
+    id: "favoritos",
+    ruta: "/favoritos",
+    normal: estrellaNormal,
+    activo: estrellaActivo,
+    texto: "Favoritos",
+  },
 ];
 
 // Barra de abajo: marca la pestana de la pantalla actual
 // En una direccion que no existe no se marca ninguna
 function Pestanas() {
-  const { pathname } = useLocation();
-  const actual = pestanaActiva(pathname);
-
+  const { pathname, state } = useLocation();
+  const actual = pestanaActiva(state?.desde || pathname);
   return (
     <>
       <div className={styles.espacio} />

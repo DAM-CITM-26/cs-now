@@ -9,8 +9,10 @@ import BotonNotificar from "./BotonNotificar.jsx";
 import LiveChip from "./LiveChip.jsx";
 import Chip from "./Chip.jsx";
 import LogoEquipo from "./LogoEquipo.jsx";
+import { useLocation } from "react-router";
 
 function TarjetaPartido({ match }) {
+  const { pathname } = useLocation();
   const navigate = useNavigate();
   const equipoA = match.opponents[0].opponent;
   const equipoB = match.opponents[1].opponent;
@@ -43,7 +45,11 @@ function TarjetaPartido({ match }) {
       <a
         className={styles.card}
         style={{ cursor: "pointer" }}
-        onClick={() => navigate(`/partido/${match.id}`, { state: { match } })}
+        onClick={() =>
+          navigate(`/partido/${match.id}`, {
+            state: { match, desde: pathname },
+          })
+        }
       >
         <div className={styles.row} style={{ justifyContent: "space-between" }}>
           <div className={styles.row} style={{ gap: "10%" }}>

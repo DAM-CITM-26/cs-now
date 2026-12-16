@@ -81,7 +81,7 @@ function PantallaPartido() {
       <button
         type="button"
         className={styles.volver}
-        onClick={() => navigate("/")}
+        onClick={() => navigate(-1)}
       >
         ← Volver
       </button>

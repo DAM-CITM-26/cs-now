@@ -1,4 +1,5 @@
 ### Hooks (`src/hooks`)
 
-- `useFetch(url)`: `fetch` con cabecera `x-api-key` (CitoAPI). Devuelve `{ data, loading, error }`
-- `useFetchToken(url, token)`: `fetch` con cabecera `Authorization: Bearer` (PandaScore). Devuelve `{ data, loading, error }`
+- `GetmatchStatus`: Recibe un partido y devuelve el equipo ganador o el que está ganando.
+
+- `PestanaActiva`: Devuelve la página en la que se está.

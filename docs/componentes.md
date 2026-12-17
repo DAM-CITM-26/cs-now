@@ -12,4 +12,5 @@
 - `BotonNotificar`: botón de alarma/notificación de un partido
 - `Chip`: etiqueta con información (por ejemplo, los puntos)
 - `LiveChip`: etiqueta «Live» para partidos en directo
+- `BotónFavoritos`: botón para marcar favoritos
 - Estilos compartidos: `App.module.css`, `Aviso.module.css`, `Panel.module.css`

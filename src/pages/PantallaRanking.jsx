@@ -53,6 +53,7 @@ function PantallaRanking() {
     );
   }
 
+  //Separamos toda la información por equipos (antes venía toda junta)
   const separated = {};
   if (data) {
     for (const team of data.data) {

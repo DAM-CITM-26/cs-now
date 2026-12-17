@@ -62,17 +62,12 @@ function PantallaFavoritos() {
           alignItems: "center",
         }}
       >
-        {/*<img
-            src="src\iconos\CSNOW_Logo_Acento.png"
-            alt="CSNOW"
-            style={{ height: "20vh", width: "fit-content" }}
-          />*/}
-
-        <p className={styles.loading}>Cargando ranking...</p>
+        <p className={styles.loading}>Cargando favoritos...</p>
       </div>
     );
   }
 
+  //Separamos toda la información por torneos
   const separated = {};
   if (data) {
     for (const match of data) {
@@ -87,6 +82,8 @@ function PantallaFavoritos() {
     );
   }
 
+  //La variable partidosFavoritos, se encarga de recibir los partidos que se mostrarán
+  // en favoritos según si uno de los equipos aparece en la lista
   const partidosFavoritos = Object.values(separated)
     .flat()
     .filter((match) => {

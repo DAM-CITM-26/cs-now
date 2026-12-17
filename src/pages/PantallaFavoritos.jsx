@@ -62,12 +62,6 @@ function PantallaFavoritos() {
           alignItems: "center",
         }}
       >
-        {/*<img
-            src="src\iconos\CSNOW_Logo_Acento.png"
-            alt="CSNOW"
-            style={{ height: "20vh", width: "fit-content" }}
-          />*/}
-
         <p className={styles.loading}>Cargando favoritos...</p>
       </div>
     );
